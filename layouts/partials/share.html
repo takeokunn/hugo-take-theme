@@ -6,6 +6,10 @@
 {{- $url := .Permalink -}}
 <ul class="share" aria-label="{{ i18n "share" }}">
     <li><a class="icon-button--bg" href="https://x.com/intent/post?url={{ $url | urlquery }}&amp;text={{ .Title | urlquery }}" target="_blank" rel="noopener noreferrer" aria-label="{{ i18n "shareX" }}" title="{{ i18n "shareX" }}">{{ partial "icon.html" (dict "name" "x" "size" 16) }}</a></li>
-    <li><button type="button" class="icon-button--bg" data-copy-link aria-label="{{ i18n "copyLink" }}" title="{{ i18n "copyLink" }}">{{ partial "icon.html" (dict "name" "link" "size" 16) }}</button></li>
+    <li><button type="button" class="icon-button--bg" data-copy-link aria-label="{{ i18n "copyLink" }}" title="{{ i18n "copyLink" }}">
+        <span class="share__copy-icon share__copy-icon--idle">{{ partial "icon.html" (dict "name" "link" "size" 16) }}</span>
+        <span class="share__copy-icon share__copy-icon--copied">{{ partial "icon.html" (dict "name" "check" "size" 16) }}</span>
+        <span class="share__copy-icon share__copy-icon--failed">{{ partial "icon.html" (dict "name" "alert" "size" 16) }}</span>
+    </button></li>
 </ul>
 <span class="visually-hidden" role="status" aria-live="polite" data-copy-status data-copied-label="{{ i18n "copied" }}" data-failed-label="{{ i18n "copyFailed" }}"></span>

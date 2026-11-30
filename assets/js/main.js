@@ -355,6 +355,8 @@
     // Each [data-copy-link] reports through the nearest [data-copy-status]
     // (an aria-live region) found by walking up from the button. The text
     // comes from data-copied-label / data-failed-label set by the template.
+    // The button itself shows the result through data-copy-state, which CSS
+    // turns into a check or a warning icon for COPY_STATUS_MS.
     // Without the Clipboard API the buttons are hidden rather than left
     // inert.
     // ---------------------------------------------------------------
@@ -405,18 +407,32 @@
             );
         };
 
+        const markButton = (button, state) => {
+            clearTimeout(timers.get(button));
+            button.dataset.copyState = state;
+            timers.set(
+                button,
+                setTimeout(() => {
+                    delete button.dataset.copyState;
+                }, COPY_STATUS_MS)
+            );
+        };
+
         document.addEventListener('click', async (event) => {
             const button = event.target.closest('[data-copy-link]');
             if (!button) return;
             const status = findStatus(button);
-            let label;
+            let state;
             try {
                 await navigator.clipboard.writeText(location.href);
-                label = status?.dataset.copiedLabel;
+                state = 'copied';
             } catch (e) {
-                label = status?.dataset.failedLabel;
+                state = 'failed';
             }
-            if (status) show(status, label);
+            markButton(button, state);
+            if (status) {
+                show(status, state === 'copied' ? status.dataset.copiedLabel : status.dataset.failedLabel);
+            }
         });
     };
 

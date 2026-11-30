@@ -576,6 +576,35 @@ html:not(.js) [data-copy-link] {
     display: none;
 }
 
+// One of the three icons shows at a time, chosen by data-copy-state from main.js.
+.share__copy-icon {
+    display: inline-flex;
+}
+
+.share__copy-icon--copied,
+.share__copy-icon--failed,
+[data-copy-state] .share__copy-icon--idle {
+    display: none;
+}
+
+// Scoped under .share so the state color matches the icon-button :hover
+// specificity and wins by source order while the pointer is still on the button.
+.share [data-copy-state="copied"] {
+    color: var(--color-green);
+
+    .share__copy-icon--copied {
+        display: inline-flex;
+    }
+}
+
+.share [data-copy-state="failed"] {
+    color: var(--color-red);
+
+    .share__copy-icon--failed {
+        display: inline-flex;
+    }
+}
+
 // ---- Talks (PDF list) -------------------------------------------------------
 .talks {
     margin: 0;
