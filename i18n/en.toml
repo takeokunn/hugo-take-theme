@@ -109,9 +109,6 @@ other = "Share"
 [shareX]
 other = "Share on X"
 
-[shareHatena]
-other = "Hatena"
-
 [copyLink]
 other = "Copy link"
 
