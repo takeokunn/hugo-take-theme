@@ -41,8 +41,7 @@
 <meta property="og:type" content="website">
 {{ end }}
 
-{{/* Keep taxonomy/term pages (thin content) and the 404 page out of search indexes */}}
-{{ if in (slice "taxonomy" "term" "404") .Kind }}
+{{ if not (partial "indexable.html" .) }}
 <meta name="robots" content="noindex, follow">
 {{ end }}
 

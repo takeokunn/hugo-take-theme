@@ -1,0 +1,12 @@
+{{- /* Whether search engines should index the page; the robots meta, sitemap.xml
+     and llms.txt all follow this. Not indexed: the 404 page, drafts, pages with
+     private: true or sitemap.disable, and tag pages with fewer posts than
+     params.seo.termIndexThreshold (default 3), which would be thin duplicates of
+     the posts they list. The tag index page (/tags/) is indexed.
+     Usage: {{ if partial "indexable.html" . }} */ -}}
+{{- $threshold := (site.Params.seo | default dict).termIndexThreshold | default 3 -}}
+{{- $indexable := not (or (eq .Kind "404") .Draft (eq .Params.private true) .Sitemap.Disable) -}}
+{{- if and $indexable (eq .Kind "term") -}}
+  {{- $indexable = ge (len .Pages) $threshold -}}
+{{- end -}}
+{{- return $indexable -}}

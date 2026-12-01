@@ -1,23 +1,26 @@
-# {{ .Site.Title }}
-
-> {{ .Site.Params.Description }}
-
-{{/* Articles */}}
-{{ range where (where (sort (.Site.GetPage "/posts/").Pages "Date" "desc") "Draft" "ne" true) "Sitemap.Disable" "ne" true }}
+{{- /* llms-full.txt: the Markdown source of every indexable post in the main
+     sections, newest first, then the About page. Sites enable it with an
+     "llmsfull" output format on the home page. */ -}}
+{{- $summary := or site.Params.description (index (site.Params.author | default dict) "bio") -}}
+{{- $pages := slice -}}
+{{- range (where site.RegularPages "Section" "in" (site.MainSections | default (slice "posts"))).ByDate.Reverse -}}
+  {{- if partial "indexable.html" . }}{{ $pages = $pages | append . }}{{ end -}}
+{{- end -}}
+{{- with partial "about-page.html" . }}{{ $pages = $pages | append . }}{{ end -}}
+# {{ site.Title }}
+{{ with $summary }}
+> {{ . }}
+{{ end }}
+{{- range $pages }}
 --------------------------------------------------------------------------------
 title: "{{ .Title }}"
+url: "{{ .Permalink }}"
+{{- if not .Date.IsZero }}
 date: "{{ .Date.Format "2006-01-02" }}"
+{{- end }}
+{{- if and (not .Lastmod.IsZero) (ne .Lastmod .Date) }}
+lastmod: "{{ .Lastmod.Format "2006-01-02" }}"
+{{- end }}
 --------------------------------------------------------------------------------
-{{ replaceRE "{{&lt;\\s*comment\\s*&gt;}}(.|\n)*?{{&lt;\\s*/comment\\s*&gt;}}" "" .RawContent -}}
-{{ end -}}
-
-{{/* Others */}}
-{{ range slice "about.md" -}}
-{{ with site.GetPage . -}}
---------------------------------------------------------------------------------
-title: "{{ .Title }}"
-lastmod: "{{ .Date.Format "2006-01-02" }}"
---------------------------------------------------------------------------------
-{{ replaceRE "{{&lt;\\s*comment\\s*&gt;}}(.|\n)*?{{&lt;\\s*/comment\\s*&gt;}}" "" .RawContent -}}
-{{ end -}}
+{{ .RawContent }}
 {{ end -}}

@@ -1,22 +1,39 @@
-# takeokunn's blog
+{{- /* llms.txt (https://llmstxt.org/) for sites that add an "llms" output format to
+     the home page. Layout: title, a summary quote (params.description, else
+     author.bio), params.llms.details as free Markdown, then one link list per
+     main section, split by subsection when the section has any. Only indexable
+     pages (indexable.html) are listed. */ -}}
+{{- $summary := or site.Params.description (index (site.Params.author | default dict) "bio") -}}
+# {{ site.Title }}
+{{- with $summary }}
 
-たけてぃ(@takeokunn)の個人的なメモです。
+> {{ . }}
+{{- end }}
+{{- with (site.Params.llms | default dict).details }}
 
-## URL Structure
+{{ . | strings.TrimSpace }}
+{{- end }}
+{{- range site.MainSections | default (slice "posts") }}
+{{- with site.GetPage . }}
+{{- $groups := slice (dict "title" .Title "pages" .RegularPages) }}
+{{- range .Sections }}{{ $groups = $groups | append (dict "title" .Title "pages" .RegularPagesRecursive) }}{{ end }}
+{{- range $groups }}
+{{- $title := .title }}
+{{- $pages := slice }}
+{{- range .pages.ByDate.Reverse }}{{ if partial "indexable.html" . }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+{{- with $pages }}
 
-Zettelkasten
+## {{ $title }}
+{{ range . }}
+- [{{ .Title }}]({{ .Permalink }}){{ with partial "description.html" . }}: {{ . }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- with partial "about-page.html" . }}
 
-- fleeting
-    - 小さい技術的なメモ
-- permanent
-    - 纏まった技術的メモ
-- poem
-    - 個人的なポエム
-- diary
-    - 個人的な日記
+## Optional
 
-## Content
-
-{{ range .Site.RegularPages }}
-- [{{ .Title }}]({{ .Permalink }})
-{{ end }}
+- [{{ .Title }}]({{ .Permalink }}){{ with partial "description.html" . }}: {{ . }}{{ end }}
+{{- end }}
