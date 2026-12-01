@@ -67,7 +67,7 @@ event = "Event name 2024"
 | =author.topics= | Topics listed in the default Home greeting. |
 | =home.greeting= | Home heading. An empty string uses the default greeting. |
 | =social.<service>= | Link for each icon. Services: =github=, =zenn=, =twitter=, =keyoxide=, =rss=. Without =rss=, the feed at =/index.xml= is linked. |
-| =socialHandles.<service>= | Handle text for a service, using the same service names as =social=. |
+| =socialHandles.<service>= | Handle text for a service, using the same service names as =social=. =socialHandles.twitter= also sets the =twitter:site= and =twitter:creator= meta tags. |
 | =tagColors.<tag>= | Color of a tag: =pink=, =cyan=, =purple=, =green=, =orange=, or =yellow=. Tags without an entry get a color from a hash of their name. |
 | =pdfLinks= | Slides listed under "Talks". Each entry has =title=, =url=, =date=, and =event=. |
 
@@ -128,24 +128,27 @@ Post images are generated in =static/ogp/=. For =content/posts/example.md= the f
 
 To override an image, set =images= to a list of URLs in front matter; the first URL is used. If =images= is absent or empty, the legacy =image= string is used. Otherwise the generated post image or site image is used. Relative URLs are resolved against the site base URL, and absolute URLs are used as given.
 
-To generate article images, install [[https://github.com/Ladicle/tcardgen][tcardgen]] 0.10.0 and make it available on =PATH=. Run the following from the Hugo site root, replacing =themes/hugo-take-theme= with the theme location and =content/posts= with the posts directory if needed.
+To generate article images, use Python 3.11 or later with [[https://python-pillow.org/][Pillow]]. [[https://github.com/google/budoux][BudouX]] is optional: with it, Japanese titles break between phrases; without it, they break between characters. Run the following from the Hugo site root, replacing =themes/hugo-take-theme= with the theme location and =content/posts= with the posts directory if needed.
 
 #+begin_src sh
-  python3 -m pip install Pillow
+  python3 -m pip install pillow budoux
   themes/hugo-take-theme/scripts/ogp/fetch_fonts.sh
   python3 themes/hugo-take-theme/scripts/ogp/build_assets.py \
-    --name Author --topics Hugo Emacs Nix Design \
+    --site-config hugo.toml --name Author --topics Hugo Emacs Nix Design \
     --avatar themes/hugo-take-theme/assets/icons/avatar.png --out assets/ogp
   themes/hugo-take-theme/scripts/ogp/generate.sh content/posts
 #+end_src
 
-The font script downloads M PLUS Rounded 1c Regular, Medium, Bold, and ExtraBold into =fonts/ogp/=. Keep their filenames unchanged. To use another font directory, set =FONTS= when running =generate.sh=; the default is =fonts/ogp/=. The site root must contain =assets/ogp/tcard-template.png=: tcardgen resolves the template path from the current directory. The =build_assets.py= command above creates it along with =assets/ogp/site.png=. Replace =Author=, the topics, and the avatar path to customize them. The site’s =assets/ogp/= overrides the theme assets.
+The font script downloads M PLUS Rounded 1c Regular, Medium, Bold, and ExtraBold into =fonts/ogp/=. Keep their filenames unchanged.
 
-Each post needs front matter like this YAML example. Both =author= and =categories= must be nonempty for tcardgen.
+=generate.sh= writes one PNG per post into =static/ogp/=. Set =FONTS= to use another font directory; the default is =fonts/ogp/=. Set =AVATAR= to use another avatar image; the default is the theme's =assets/icons/avatar.png=. When the site root contains =hugo.toml= or =config.toml=, the script takes the name next to the avatar from =params.author.name= and the tag colors from =params.tagColors=, so the tags match their colors on the site.
+
+=build_assets.py= creates =assets/ogp/site.png=, the image for pages other than posts. Replace =Author=, the topics, and the avatar path to customize it. The site's =assets/ogp/= overrides the theme assets.
+
+The script reads =title=, =date=, =categories=, and =tags= from TOML (=+++=) or YAML (=---=) front matter. A post without =title= gets no image. The first category appears as a chip above the title. Without =categories=, the parent directory name is used when it is =fleeting=, =permanent=, =diary=, =literature=, or =poem=. Up to three tags appear as pills; tags with those names or with the post's category names are skipped.
 
 #+begin_src yaml
   title: Example post
-  author: Author
   categories: [blog]
   tags: [Hugo]
   date: 2023-02-01T00:00:00Z
@@ -154,7 +157,7 @@ Each post needs front matter like this YAML example. Both =author= and =categori
 
 Run the generation command before each Hugo build in the deployment pipeline so the generated =static/ogp/= PNG files are included in the published site. The generated files do not need to be committed.
 
-Titles longer than three lines can overlap the tags. Around 45 full-width characters is a guide, though English words may wrap earlier. Check titles with =python3 themes/hugo-take-theme/scripts/ogp/preview.py --check content/posts=. The check warns about long titles without failing the build. Shorten the title or specify a custom image in =images= when needed.
+Titles use 76px on up to two lines, then 60px or 50px on up to three lines. A title that does not fit in three lines at 50px is cut with "…". To list such titles, run =python3 themes/hugo-take-theme/scripts/ogp/render.py --fonts fonts/ogp --check content/posts=. The check prints a warning for each title and exits with status 0. Shorten the title or specify a custom image in =images= when needed.
 
 ** LICENSE
 

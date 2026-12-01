@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Generate one image per post; run from the Hugo site root.
+# Generate one OGP image per post into static/ogp/; run from the Hugo site root.
+#   FONTS=fonts/ogp AVATAR=assets/icons/avatar.png generate.sh content/posts
+# Requires python3 with Pillow (and budoux for phrase-aware line breaks).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-fonts="${FONTS:-fonts/ogp}"
-config="$here/tcardgen.config.yaml"
-
-mkdir -p static/ogp
-find "$@" -name '*.md' ! -name '_index.md' | while IFS= read -r md; do
-  name="$(basename "$md" .md)"
-  if [ "$name" = "index" ]; then
-    name="$(basename "$(dirname "$md")")"
-  fi
-  tcardgen --fontDir "$fonts" --config "$config" --output "static/ogp/$name.png" "$md"
+config=()
+for c in hugo.toml config.toml; do
+  if [ -f "$c" ]; then config=(--site-config "$c"); break; fi
 done
+python3 -I "$here/render.py" \
+  --fonts "${FONTS:-fonts/ogp}" \
+  --avatar "${AVATAR:-$here/../../assets/icons/avatar.png}" \
+  "${config[@]}" \
+  --out static/ogp "$@"

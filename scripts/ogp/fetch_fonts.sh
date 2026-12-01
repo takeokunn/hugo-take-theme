@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # OGP 用フォント (M PLUS Rounded 1c, SIL Open Font License 1.1) を fonts/ogp/ に取得する。
-# tcardgen はディレクトリ内の <name>-<style>.ttf を 1 つの書体として読むので、ファイル名は変えないこと。
+# build_assets.py と render.py は MPLUSRounded1c-<style>.ttf という名前で読むので、ファイル名は変えないこと。
 set -euo pipefail
 dir="${1:-fonts/ogp}"
 mkdir -p "$dir"

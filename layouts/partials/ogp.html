@@ -1,7 +1,17 @@
 {{- $imageURL := partial "ogp-image-url.html" . }}
+{{- $custom := or .Params.images .Params.image }}
 <meta itemprop="image" content="{{ $imageURL }}">
 <meta property="og:image" content="{{ $imageURL }}">
+{{- if not $custom }}
+{{- /* 生成画像 (static/ogp/*.png) と assets/ogp/site.png はどちらも 1200x630 */}}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+{{- end }}
+<meta property="og:image:alt" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}">
 <meta name="twitter:image" content="{{ $imageURL }}">
-{{- if eq .Section "posts" }}
 <meta name="twitter:card" content="summary_large_image">
+{{- with (site.Params.socialHandles | default dict).twitter }}
+<meta name="twitter:site" content="{{ . }}">
+<meta name="twitter:creator" content="{{ . }}">
 {{- end }}

@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""OGP の固定素材を作る (Pillow)。
+"""サイト既定の OGP 画像 assets/ogp/site.png を作る (Pillow)。
 
-  - assets/ogp/tcard-template.png : tcardgen に渡すテンプレート (記事用 OGP の土台)
-  - assets/ogp/site.png           : サイト既定の OGP (完成品)
+カードの土台・λ シール・アバターの丸抜き・タグの色は、記事用 OGP を描く render.py と共有している。
 
 使い方:
   pip install pillow
   python3 scripts/ogp/build_assets.py --fonts fonts/ogp --avatar assets/icons/avatar.png \
-      --name Author --topics Hugo Emacs Nix Design --out assets/ogp
+      --site-config hugo.toml --name Author --topics Hugo Emacs Nix Design --out assets/ogp
 
-デザインの正本は Design キャンバスの OGP-B / OGP-Site。座標はそこから写している。
+デザインの正本は Design キャンバスの OGP-Site。座標はそこから写している。
 """
 import argparse
 import os
@@ -23,9 +22,7 @@ C = dict(
     bg="#282a36", surface="#343746", line="#44475a", fg="#f8f8f2", muted="#c3c6d4",
     pink="#ff79c6", purple="#bd93f9", cyan="#8be9fd", green="#50fa7b", orange="#ffb86c", yellow="#f1fa8c",
 )
-# サイト本体の params.tagColors と合わせる。無いタグは名前のハッシュで決める。
-TAG_COLORS = {"Hugo": "pink", "Markdown": "cyan", "Math": "cyan", "Design": "purple", "Shortcode": "purple",
-              "Emacs": "green", "Theme": "green", "Nix": "orange", "TOC": "yellow"}
+# layouts/partials/tag-color.html と同じ順番 (--tag-1 … --tag-6)。
 TAG_ORDER = ["pink", "cyan", "purple", "green", "orange", "yellow"]
 
 CARD = (56, 56, W - 68, H - 68)  # x0, y0, x1, y1
@@ -45,13 +42,29 @@ def font(fonts, style, size):
     return ImageFont.truetype(os.path.join(fonts, f"MPLUSRounded1c-{style}.ttf"), s(size))
 
 
-def tag_color(tag):
-    if tag in TAG_COLORS:
-        return C[TAG_COLORS[tag]]
-    h = 2166136261
-    for b in tag.lower().encode():
-        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
-    return C[TAG_ORDER[h % 6]]
+def load_params(site_config):
+    """hugo.toml の [params] を返す。site_config が無ければ空。"""
+    if not site_config:
+        return {}
+    import tomllib
+    with open(site_config, "rb") as fh:
+        return tomllib.load(fh).get("params", {})
+
+
+def load_tag_colors(params):
+    """params.tagColors を {小文字のタグ名: 色名} で返す。"""
+    return {k.lower(): str(v).lower() for k, v in params.get("tagColors", {}).items()}
+
+
+def tag_color(tag, tag_colors):
+    """tag-color.html と同じ規則: params.tagColors の色、無ければ小文字の名前の FNV-1a 32bit を 6 で割った余り。"""
+    name = tag_colors.get(tag.lower())
+    if name not in TAG_ORDER:
+        h = 2166136261
+        for b in tag.lower().encode():
+            h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+        name = TAG_ORDER[h % len(TAG_ORDER)]
+    return C[name]
 
 
 def canvas():
@@ -95,30 +108,6 @@ def round_avatar(path, size, ring=0, ring_color=None):
     else:
         out.paste(av, (0, 0), mask)
     return out
-
-
-def brand(im, fonts, name, right, top, size=22, avatar=None, avatar_size=36):
-    """右揃えで「(アバター) Name.blog」を描く。"""
-    d = ImageDraw.Draw(im)
-    f = font(fonts, "ExtraBold", size)
-    parts = [(name, C["fg"]), (".", C["pink"]), ("blog", C["fg"])]
-    tw = sum(d.textlength(t, font=f) for t, _ in parts)
-    x = s(right) - tw
-    cy = s(top + avatar_size / 2)
-    for t, col in parts:
-        d.text((x, cy), t, font=f, fill=rgb(col), anchor="lm")
-        x += d.textlength(t, font=f)
-    if avatar:
-        av = round_avatar(avatar, avatar_size)
-        im.alpha_composite(av, (int(s(right) - tw - s(14) - av.width), s(top)))
-
-
-def build_template(a):
-    im = canvas()
-    hex_sticker(im, a.fonts)
-    x0, y0, x1, y1 = CARD
-    brand(im, a.fonts, a.name, right=x1 - 60, top=y1 - 52 - 36, avatar=a.avatar)
-    return im
 
 
 def build_site(a):
@@ -180,7 +169,7 @@ def build_site(a):
         w = s(18) + s(12) + s(10) + tw + s(18)
         h = s(46)
         d.rounded_rectangle([x, py, x + w, py + h], h // 2, fill=rgb(C["bg"]), outline=rgb(C["line"]), width=s(2))
-        d.ellipse([x + s(18), py + h / 2 - s(6), x + s(30), py + h / 2 + s(6)], fill=rgb(tag_color(t)))
+        d.ellipse([x + s(18), py + h / 2 - s(6), x + s(30), py + h / 2 + s(6)], fill=rgb(tag_color(t, a.tag_colors)))
         d.text((x + s(40), py + h / 2), t, font=fp, fill=rgb(C["fg"]), anchor="lm")
         x += w + s(12)
 
@@ -197,12 +186,14 @@ def main():
     p.add_argument("--avatar", default="assets/icons/avatar.png")
     p.add_argument("--name", default="Author")
     p.add_argument("--topics", nargs="+", default=["Hugo", "Emacs", "Nix", "Design"])
+    p.add_argument("--site-config", help="hugo.toml (params.tagColors を読む)")
     p.add_argument("--out", default="assets/ogp")
     a = p.parse_args()
+    a.tag_colors = load_tag_colors(load_params(a.site_config))
     os.makedirs(a.out, exist_ok=True)
-    for fn, im in [("tcard-template.png", build_template(a)), ("site.png", build_site(a))]:
-        im.resize((W, H), Image.LANCZOS).convert("RGB").save(os.path.join(a.out, fn), optimize=True)
-        print("wrote", os.path.join(a.out, fn))
+    dest = os.path.join(a.out, "site.png")
+    build_site(a).resize((W, H), Image.LANCZOS).convert("RGB").save(dest, optimize=True)
+    print("wrote", dest)
 
 
 if __name__ == "__main__":
