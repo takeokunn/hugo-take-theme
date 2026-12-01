@@ -48,9 +48,7 @@
     .post-layout > .post-comments {
         grid-area: auto;
     }
-    .post-layout {
-        /* A single readable column; the related-post grid keeps the full width. */
-    }
+    /* A single readable column; the related-post grid keeps the full width. */
     .post-layout > :not(.post-related) {
         width: 100%;
         max-width: var(--measure);
@@ -87,9 +85,7 @@
     margin: 0 6px;
     color: var(--color-text-tertiary);
 }
-.post-breadcrumb__list {
-    /* Enlarge the hit area to 44px without moving the text */
-}
+/* Enlarge the hit area to 44px without moving the text */
 .post-breadcrumb__list a {
     display: inline-block;
     margin: -11px -4px;
@@ -266,9 +262,7 @@
 .prose p {
     margin: 18px 0;
 }
-.prose {
-    /* Links: always underlined, thicker on hover (§4.2) */
-}
+/* Links: always underlined, thicker on hover (§4.2) */
 .prose a {
     color: var(--color-link);
     text-decoration: underline;
@@ -290,9 +284,7 @@
     margin-left: 2px;
     font-size: 0.8em;
 }
-.prose {
-    /* Lists */
-}
+/* Lists */
 .prose ul,
 .prose ol {
     margin: 10px 0;
@@ -309,9 +301,7 @@
     margin: 4px 0 0;
     padding-left: 22px;
 }
-.prose {
-    /* Task list: no bullet, purple checkbox */
-}
+/* Task list: no bullet, purple checkbox */
 .prose ul:has(> li > input[type="checkbox"]) {
     padding-left: 0;
     list-style: none;
@@ -336,9 +326,7 @@
 .prose hr {
     margin: var(--space-6) 0;
 }
-.prose {
-    /* Quote: panel with a large pink opening mark */
-}
+/* Quote: panel with a large pink opening mark */
 .prose blockquote {
     position: relative;
     margin: var(--space-6) 0;
@@ -371,9 +359,7 @@
 .prose blockquote > :last-child {
     margin-bottom: 0;
 }
-.prose {
-    /* Tables: header cells in tertiary text on the page background, rules between rows */
-}
+/* Tables: header cells in tertiary text on the page background, rules between rows */
 .prose table {
     margin: var(--space-6) 0;
     font-size: 14.5px;
@@ -424,9 +410,7 @@
 .prose iframe {
     max-width: 100%;
 }
-.prose {
-    /* youtube shortcode: miscellaneous.css sets the 16:9 box, this fits it to the sheet */
-}
+/* youtube shortcode: miscellaneous.css sets the 16:9 box, this fits it to the sheet */
 .prose .youtube-container {
     margin: var(--space-6) 0;
     border-radius: 10px;

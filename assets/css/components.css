@@ -544,9 +544,7 @@
     transform: translate(-2px, -2px);
     box-shadow: var(--shadow-offset-hover);
 }
-.post-card {
-    /* §5: with reduced motion only the shadow color changes */
-}
+/* §5: with reduced motion only the shadow color changes */
 @media (prefers-reduced-motion: reduce) {
     .post-card:hover,
     .post-card:focus-within {
