@@ -15,7 +15,7 @@
 {{- $related = first 4 (sort $related "count" "desc") -}}
 {{- $years := slice -}}
 {{- range $pages.GroupByDate "2006" "asc" }}{{ $years = $years | append (dict "label" .Key "value" (len .Pages)) }}{{ end -}}
-<div class="container term-page">
+<main id="main-content" tabindex="-1" class="container term-page">
     <header class="list-page__header">
         <nav class="term-page__breadcrumb" aria-label="{{ i18n "breadcrumb" }}"><a href="{{ site.Home.RelPermalink }}">Home</a><span aria-hidden="true">›</span><a href="{{ $taxonomy.RelPermalink }}">{{ $taxonomy.LinkTitle }}</a></nav>
         <h1 class="list-page__title">#{{ $name }}</h1>
@@ -25,7 +25,7 @@
         {{- end }}
     </header>
     <div class="list-page__layout">
-        <main id="main-content" tabindex="-1"><ul class="post-rows">{{ range $pages }}{{ partial "post-row.html" (dict "page" .) }}{{ end }}</ul></main>
+        <div><ul class="post-rows">{{ range $pages }}{{ partial "post-row.html" (dict "page" .) }}{{ end }}</ul></div>
         <aside class="term-page__sidebar">
             <section class="panel">
                 {{ partial "section-head.html" (dict "title" (i18n "tagPostsPerYear" (dict "Tag" $name))) }}
@@ -41,5 +41,5 @@
             {{- end }}
         </aside>
     </div>
-</div>
+</main>
 {{- end -}}

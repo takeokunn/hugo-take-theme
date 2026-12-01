@@ -18,8 +18,8 @@
 {{- if and $enabled (gt $count 0) -}}
 {{- if eq .variant "details" }}
 <details class="toc toc--details">
-    <summary class="toc__summary"><span class="toc__summary-title">{{ i18n "tableOfContents" }}</span><span class="toc__summary-meta">{{ i18n "tocItems" (dict "Count" $count) }} · {{ i18n "minReadShort" $page.ReadingTime }}</span></summary>
-    <nav class="toc__nav" data-toc aria-label="{{ i18n "tableOfContents" }}">
+    <summary class="toc__summary" id="toc-summary"><span class="toc__summary-title">{{ i18n "tableOfContents" }}</span><span class="toc__summary-meta">{{ i18n "tocItems" (dict "Count" $count) }} · {{ i18n "minReadShort" $page.ReadingTime }}</span></summary>
+    <nav class="toc__nav" data-toc aria-labelledby="toc-summary">
         <div class="toc__scroll">{{ $list | safeHTML }}</div>
         {{ partial "toc-progress.html" . }}
     </nav>

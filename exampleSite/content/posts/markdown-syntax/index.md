@@ -163,4 +163,4 @@ X<sup>n</sup> + Y<sup>n</sup> = Z<sup>n</sup>
 
 Pressione <kbd>CTRL</kbd>+<kbd>ALT</kbd>+<kbd>Delete</kbd> para terminar uma sessão.
 
-A maioria das <mark>salamandras<mark> é noturna e caça insetos, vermes e outras pequenas criaturas.
+A maioria das <mark>salamandras</mark> é noturna e caça insetos, vermes e outras pequenas criaturas.
