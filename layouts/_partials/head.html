@@ -28,6 +28,24 @@
     <link href="{{ $style.RelPermalink }}" rel="stylesheet">
 
     <link rel="icon" href="{{ (resources.Get "icons/favicon.ico" | resources.Copy "favicon.ico").RelPermalink }}" sizes="32x32">
+    {{- /* Fill cannot resize an SVG avatar, so an SVG avatar gets no home screen icon. */}}
+    {{- with resources.Get "icons/avatar.png" }}
+    {{- if ne .MediaType.SubType "svg" }}
+    <link rel="apple-touch-icon" href="{{ (.Fill "180x180 png").RelPermalink }}">
+    {{- $icon := .Fill "192x192 png" }}
+    {{- $manifest := dict
+        "name" site.Title
+        "short_name" site.Title
+        "lang" site.Language.LanguageCode
+        "start_url" site.Home.RelPermalink
+        "display" "browser"
+        "background_color" "#282a36"
+        "theme_color" "#282a36"
+        "icons" (slice (dict "src" $icon.RelPermalink "sizes" "192x192" "type" "image/png"))
+    }}
+    <link rel="manifest" href="{{ ($manifest | jsonify | resources.FromString "site.webmanifest").RelPermalink }}">
+    {{- end }}
+    {{- end }}
 
     {{/* Flag JS availability early so CSS can adapt (menu button vs. always-visible nav) */}}
     <script>document.documentElement.classList.add("js")</script>

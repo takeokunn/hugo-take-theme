@@ -97,6 +97,11 @@
     font-family: var(--font-mono);
     font-size: 11.5px;
 }
+@media (max-width: 768px) {
+    .tag-card__share {
+        font-size: 12px;
+    }
+}
 .tag-card__latest-label {
     margin-top: 12px;
     font-size: 12px;
@@ -114,7 +119,11 @@
     color: var(--color-text-secondary);
     font-size: 13px;
 }
+/* Enlarge the hit area to 44px without moving the text */
 .term-page__breadcrumb a {
+    display: inline-block;
+    margin: -11px -4px;
+    padding: 11px 4px;
     color: inherit;
     text-decoration: none;
 }

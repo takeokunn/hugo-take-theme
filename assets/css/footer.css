@@ -97,3 +97,11 @@
 .site-footer__bottom a {
     color: var(--color-text);
 }
+/* 44px tap target on touch screens; the negative margin keeps the text in place */
+@media (pointer: coarse) {
+    .site-footer__bottom a {
+        display: inline-block;
+        margin: -13px 0;
+        padding: 13px 0;
+    }
+}
