@@ -1,4 +1,4 @@
-// Table of contents (§4.2). layouts/partials/toc.html renders two variants and CSS
+// Table of contents (§4.2). layouts/_partials/toc.html renders two variants and CSS
 // shows one: a sticky sidebar panel from 1100px, a <details> below it (no JS needed).
 // main.js marks the current link ([aria-current] / .is-current), earlier links
 // (.is-read) and writes --progress (0-100) on [data-toc-progress].
