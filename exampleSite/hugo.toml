@@ -26,7 +26,6 @@ mainSections = ["posts"]
 featuredArticles = ["/posts/table-of-content", "/posts/markdown-syntax", "/posts/rich-content"]
 popularPosts = []
 editURL = "https://github.com/OWNER/REPO/edit/main/content"
-selfHostFonts = false
 
 [params.author]
 name = "Author"

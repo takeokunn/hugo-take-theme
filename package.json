@@ -10,9 +10,11 @@
     "lint:stylelint:fix": "stylelint --fix 'assets/css/**/*.css'",
     "lint:secretlint": "secretlint '**/*'",
     "lint:html": "html-validate 'result/**/*.html'",
-    "test:visual": "playwright test"
+    "test:visual": "playwright test",
+    "test:lighthouse": "lhci autorun"
   },
   "devDependencies": {
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "html-validate": "^11.24.0",

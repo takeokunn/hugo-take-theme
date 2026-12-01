@@ -8,7 +8,10 @@ exampleSite/.hugo_build.lock
 result
 result-*
 .playwright-mcp/
+# Fonts the OGP scripts download; the theme's own web fonts are tracked.
 fonts/
+!/assets/fonts/
 test-results/
 playwright-report/
 .lighthouseci/
+lighthouse-report/

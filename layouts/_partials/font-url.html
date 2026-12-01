@@ -1,0 +1,6 @@
+{{- /* URL of a fingerprinted font file under assets/fonts, used by css/fonts.css and the preloads in head.html. */}}
+{{- $font := resources.Get (print "fonts/" .) }}
+{{- if not $font }}
+{{- errorf "font-url.html: assets/fonts/%s does not exist" . }}
+{{- end }}
+{{- return ($font | fingerprint).RelPermalink }}

@@ -14,17 +14,17 @@
     {{- end }}
     {{- end }}
 
-    {{- /* Fonts (§2.3). selfHostFonts expects the site to ship static/fonts/fonts.css
-         with its own @font-face rules for the three families. */}}
-    {{- if site.Params.selfHostFonts }}
-    <link rel="stylesheet" href="{{ "fonts/fonts.css" | relURL }}">
-    {{- else }}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+    {{- /* Headings use the Latin and kana files of M PLUS Rounded 1c on every page.
+         Preloading them lets the first paint use the web font, so swapping it in
+         later does not rewrap the headings and shift the layout. */}}
+    {{- range slice "latin-700" "latin-800" "119-700" "119-800" }}
+    <link rel="preload" href="{{ partial "font-url.html" (printf "m-plus-rounded-1c/m-plus-rounded-1c-%s-normal.woff2" .) }}" as="font" type="font/woff2" crossorigin>
     {{- end }}
-
-    {{- $style := resources.Get "css/main.css" | css.Build (dict "targetPath" "style.css") | minify | fingerprint }}
+    {{- /* fonts.css is a template (see its header) and a file of its own, so a change to
+         main.css does not make browsers download the @font-face rules again. */}}
+    {{- $fonts := resources.Get "css/fonts.css" | resources.ExecuteAsTemplate "css/fonts.css" site | minify | fingerprint }}
+    <link href="{{ $fonts.RelPermalink }}" rel="stylesheet">
+    {{- $style := resources.Get "css/main.css" | css.Build (dict "targetPath" "css/main.css") | minify | fingerprint }}
     <link href="{{ $style.RelPermalink }}" rel="stylesheet">
 
     <link rel="icon" href="{{ (resources.Get "icons/favicon.ico" | resources.Copy "favicon.ico").RelPermalink }}" sizes="32x32">
