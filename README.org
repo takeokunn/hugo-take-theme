@@ -127,6 +127,8 @@ lastmod: 2024-01-10
 - =points= fills the "What you'll learn" panel. The panel is hidden when =points= is absent.
 - =lastmod= adds an "Updated" pill. The pill appears only when the date differs from the publish date.
 
+Markdown images get =width= and =height= so the page does not shift while they load, and every image after the first gets =loading="lazy"=. An image that is a page resource or a file under =assets/= is served as WebP in several widths through =srcset=. An image under =static/= keeps its file and gets its size from the file. External URLs are left as they are.
+
 ** OGP images
 
 Post images are generated in =static/ogp/=. For =content/posts/example.md= the filename is =example.png=; for =content/posts/example/index.md= it is also =example.png=, based on the bundle directory name. Names must be unique because identical names overwrite the same PNG. Other pages use =assets/ogp/site.png=.
