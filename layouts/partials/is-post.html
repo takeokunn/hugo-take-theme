@@ -1,0 +1,3 @@
+{{- /* Whether the page is a blog post: a regular page in one of site.MainSections.
+     Section list pages (/posts/) share .Section with their posts, so .IsPage is required. */ -}}
+{{- return and .IsPage (in (site.MainSections | default (slice "posts")) .Section) -}}

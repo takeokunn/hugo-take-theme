@@ -19,8 +19,10 @@
 
 {{- $thumbnailUrl := printf "https://img.youtube.com/vi/%s/maxresdefault.jpg" $id -}}
 
-{{- /* Get page date for uploadDate fallback */ -}}
-{{- $uploadDate := .Page.Date.Format "2006-01-02T15:04:05-07:00" -}}
+{{- /* VideoObject requires the video's own upload date; the page date is not it,
+       so the structured data is emitted only when the caller passes uploadDate. */ -}}
+{{- $uploadDate := .Get "uploadDate" | default "" -}}
+{{- $description := .Get "description" | default $title -}}
 
 <div class="youtube-container">
     <iframe
@@ -34,18 +36,15 @@
     </iframe>
 </div>
 
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": {{ $title | jsonify }},
-    "description": {{ $title | jsonify }},
-    "thumbnailUrl": {{ $thumbnailUrl | jsonify }},
-    "uploadDate": {{ $uploadDate | jsonify }},
-    "embedUrl": {{ $embedUrl | jsonify }},
-    "potentialAction": {
-        "@type": "WatchAction",
-        "target": {{ $embedUrl | jsonify }}
-    }
-}
-</script>
+{{- with $uploadDate }}
+{{- $data := dict
+    "@context" "https://schema.org"
+    "@type" "VideoObject"
+    "name" $title
+    "description" $description
+    "thumbnailUrl" $thumbnailUrl
+    "uploadDate" (time.Format "2006-01-02T15:04:05-07:00" (time.AsTime .))
+    "embedUrl" $embedUrl
+}}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+{{- end }}

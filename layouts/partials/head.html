@@ -1,7 +1,10 @@
 <head>
     {{- partial "meta/main.html" . }}
 
+    {{- /* The 404 page has no canonical address of its own */}}
+    {{- if ne .Kind "404" }}
     <link rel="canonical" href="{{ .Permalink }}">
+    {{- end }}
     {{- with site.Home.OutputFormats.Get "rss" }}
     <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
     {{- end }}

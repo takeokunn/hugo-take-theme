@@ -14,6 +14,10 @@ O Hugo vem com vários [Shortcodes Integrados](https://gohugo.io/content-managem
 
 {{< youtube ZJthWmvUzzc >}}
 
+Com `uploadDate`, o shortcode também emite dados estruturados `VideoObject`:
+
+{{< youtube id="ZJthWmvUzzc" title="Sing Jan Swing" uploadDate="2014-06-24" >}}
+
 <br>
 
 ---

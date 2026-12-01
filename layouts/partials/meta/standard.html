@@ -26,7 +26,7 @@
 
 <meta name="Hatena::Bookmark" content="nocomment">
 
-{{- $isPost := eq .Section "posts" }}
+{{- $isPost := partial "is-post.html" . }}
 {{- $title := .Site.Title }}
 {{- if not .IsHome }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end }}
 
@@ -42,8 +42,8 @@
 <meta property="og:type" content="website">
 {{ end }}
 
-{{/* Keep taxonomy/term pages out of search indexes (thin content) */}}
-{{ if in (slice "taxonomy" "term") .Kind }}
+{{/* Keep taxonomy/term pages (thin content) and the 404 page out of search indexes */}}
+{{ if in (slice "taxonomy" "term" "404") .Kind }}
 <meta name="robots" content="noindex, follow">
 {{ end }}
 
