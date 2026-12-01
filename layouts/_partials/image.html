@@ -18,7 +18,9 @@
   {{- if not $resource }}{{ $resource = resources.Get (strings.TrimPrefix "/" $path) }}{{ end -}}
   {{- with $resource -}}
     {{- $src = .RelPermalink -}}
-    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+    {{- /* Width is 0 when the content does not match the extension, such as a JPEG
+         named .png; such a file is served as is. */ -}}
+    {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 0) -}}
       {{- $width = .Width -}}
       {{- $height = .Height -}}
       {{- $original := . -}}
