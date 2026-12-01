@@ -1,26 +1,33 @@
-// Shared components (§3.4, §3.5). Markup lives in layouts/_partials/*.html;
-// .reinloom/handoffs/foundation.md documents each partial's arguments.
-@use "variables" as *;
-
-// ---- Tag colors ------------------------------------------------------
-// partials/tag-color.html returns --tag-N; markup adds .tagc-N so both the
-// dot and the card hover shadow (--shadow-offset-hover) pick up the color.
-@for $i from 1 through 6 {
-    .tagc-#{$i} {
-        --tag-color: var(--tag-#{$i});
-    }
+/* Shared components (§3.4, §3.5). Markup lives in layouts/_partials/*.html;
+   .reinloom/handoffs/foundation.md documents each partial's arguments. */
+/* ---- Tag colors ------------------------------------------------------
+   partials/tag-color.html returns --tag-N; markup adds .tagc-N so both the
+   dot and the card hover shadow (--shadow-offset-hover) pick up the color. */
+.tagc-1 {
+    --tag-color: var(--tag-1);
 }
 
-// Role dots for stats and decorations (.dot--pink etc.)
-$dot-roles: (
-    "pink": --color-accent,
-    "cyan": --color-cyan,
-    "purple": --color-purple,
-    "green": --color-green,
-    "orange": --color-orange,
-    "yellow": --color-yellow,
-);
+.tagc-2 {
+    --tag-color: var(--tag-2);
+}
 
+.tagc-3 {
+    --tag-color: var(--tag-3);
+}
+
+.tagc-4 {
+    --tag-color: var(--tag-4);
+}
+
+.tagc-5 {
+    --tag-color: var(--tag-5);
+}
+
+.tagc-6 {
+    --tag-color: var(--tag-6);
+}
+
+/* Role dots for stats and decorations (.dot--pink etc.) */
 .dot {
     display: inline-block;
     flex-shrink: 0;
@@ -30,13 +37,31 @@ $dot-roles: (
     background: var(--tag-color, var(--color-accent));
 }
 
-@each $name, $var in $dot-roles {
-    .dot--#{$name} {
-        --tag-color: var(#{$var});
-    }
+.dot--pink {
+    --tag-color: var(--color-accent);
 }
 
-// Rotated square used before section titles and menu items
+.dot--cyan {
+    --tag-color: var(--color-cyan);
+}
+
+.dot--purple {
+    --tag-color: var(--color-purple);
+}
+
+.dot--green {
+    --tag-color: var(--color-green);
+}
+
+.dot--orange {
+    --tag-color: var(--color-orange);
+}
+
+.dot--yellow {
+    --tag-color: var(--color-yellow);
+}
+
+/* Rotated square used before section titles and menu items */
 .deco-block {
     display: inline-block;
     flex-shrink: 0;
@@ -47,7 +72,7 @@ $dot-roles: (
     transform: rotate(12deg);
 }
 
-// ---- Buttons (§3.5) ---------------------------------------------------
+/* ---- Buttons (§3.5) --------------------------------------------------- */
 .button {
     display: inline-flex;
     align-items: center;
@@ -69,13 +94,12 @@ $dot-roles: (
         border-color var(--dur) var(--ease),
         transform var(--dur) var(--ease),
         box-shadow var(--dur) var(--ease);
-
-    &:hover {
-        border-color: var(--color-text-secondary);
-    }
+}
+.button:hover {
+    border-color: var(--color-text-secondary);
 }
 
-// Primary: pink fill. At most one per screen.
+/* Primary: pink fill. At most one per screen. */
 .button--primary {
     padding: 0 20px;
     border: 0;
@@ -83,28 +107,80 @@ $dot-roles: (
     box-shadow: var(--shadow-offset-sm);
     color: var(--color-on-accent);
     font-weight: 800;
-
-    &:hover {
-        transform: translate(-1px, -1px);
-        box-shadow: 4px 4px 0 var(--color-border);
-    }
+}
+.button--primary:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--color-border);
 }
 
-// Icon-only button / link (44×44)
+/* Icon-only button / link (44×44) */
 .icon-button {
-    @include icon-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        color var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+}
+.icon-button:hover {
+    color: var(--color-text);
 }
 
 .icon-button--bg {
-    @include icon-button(var(--color-bg));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        color var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+}
+.icon-button--bg:hover {
+    color: var(--color-text);
 }
 
 .icon-button--plain {
-    @include icon-button(transparent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        color var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+}
+.icon-button--plain:hover {
+    color: var(--color-text);
+}
+.icon-button--plain {
     border-radius: var(--radius-code);
 }
 
-// ---- Tag chip ---------------------------------------------------------
+/* ---- Tag chip --------------------------------------------------------- */
 .chip {
     display: inline-flex;
     align-items: center;
@@ -114,22 +190,25 @@ $dot-roles: (
     border-radius: var(--radius-pill);
     background: transparent;
     color: var(--color-text);
-    @include type(chip);
+    font-family: var(--font-display);
+    font-size: var(--type-chip-size);
+    font-weight: var(--type-chip-weight);
+    line-height: var(--type-chip-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
     line-height: 1.2;
     text-decoration: none;
     white-space: nowrap;
     transition:
         background-color var(--dur) var(--ease),
         border-color var(--dur) var(--ease);
-
-    .dot {
-        width: 7px;
-        height: 7px;
-    }
-
-    &:is(a):hover {
-        border-color: var(--color-text-secondary);
-    }
+}
+.chip .dot {
+    width: 7px;
+    height: 7px;
+}
+.chip:is(a):hover {
+    border-color: var(--color-text-secondary);
 }
 
 .chip__count {
@@ -141,27 +220,29 @@ $dot-roles: (
 
 .chip--l {
     padding: 7px 13px;
-    @include type(chip-l);
+    font-family: var(--font-display);
+    font-size: var(--type-chip-l-size);
+    font-weight: var(--type-chip-l-weight);
+    line-height: var(--type-chip-l-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
     line-height: 1.2;
-
-    .dot {
-        width: 8px;
-        height: 8px;
-    }
-
-    .chip__count {
-        font-size: 12px;
-    }
+}
+.chip--l .dot {
+    width: 8px;
+    height: 8px;
+}
+.chip--l .chip__count {
+    font-size: 12px;
 }
 
 .chip.is-active {
     border-color: var(--color-text);
     background: var(--color-text);
     color: var(--color-bg);
-
-    .chip__count {
-        color: var(--color-bg);
-    }
+}
+.chip.is-active .chip__count {
+    color: var(--color-bg);
 }
 
 .chip-list {
@@ -173,35 +254,31 @@ $dot-roles: (
     list-style: none;
 }
 
-// Touch: extend each linked chip's hit area to at least 44×44 (§8) without
-// changing how it looks. Small chips are 23px tall and large ones 33px, so rows of
-// linked chips get enough row gap for the extended areas not to overlap. Chips
-// are at least ~40px wide, so the 6px column gap already separates them.
+/* Touch: extend each linked chip's hit area to at least 44×44 (§8) without
+   changing how it looks. Small chips are 23px tall and large ones 33px, so rows of
+   linked chips get enough row gap for the extended areas not to overlap. Chips
+   are at least ~40px wide, so the 6px column gap already separates them. */
 @media (pointer: coarse) {
     a.chip {
         position: relative;
-
-        &::after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: max(100%, 44px);
-            height: 44px;
-            transform: translate(-50%, -50%);
-        }
     }
-
+    a.chip::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 44px);
+        height: 44px;
+        transform: translate(-50%, -50%);
+    }
     .chip-list:has(> a.chip) {
         row-gap: 22px;
     }
-
     .chip-list:has(> a.chip--l) {
         row-gap: 12px;
     }
 }
-
-// ---- Pills (meta pills, badges) ------------------------------------------
+/* ---- Pills (meta pills, badges) ------------------------------------------ */
 .pill {
     display: inline-flex;
     align-items: center;
@@ -213,10 +290,9 @@ $dot-roles: (
     font-size: 12.5px;
     line-height: 1.4;
     white-space: nowrap;
-
-    svg {
-        flex-shrink: 0;
-    }
+}
+.pill svg {
+    flex-shrink: 0;
 }
 
 .pill--published {
@@ -240,7 +316,7 @@ $dot-roles: (
     list-style: none;
 }
 
-// ---- Panel -----------------------------------------------------------------
+/* ---- Panel ----------------------------------------------------------------- */
 .panel {
     padding: var(--space-5);
     border-radius: var(--radius-card);
@@ -255,7 +331,7 @@ $dot-roles: (
     line-height: 1.4;
 }
 
-// ---- Section head ----------------------------------------------------------
+/* ---- Section head ---------------------------------------------------------- */
 .section-head {
     display: flex;
     align-items: center;
@@ -270,11 +346,15 @@ $dot-roles: (
     align-items: center;
     margin: 0;
     color: var(--color-text);
-    @include type(section);
-
-    .deco-block {
-        margin-right: 10px;
-    }
+    font-family: var(--font-display);
+    font-size: var(--type-section-size);
+    font-weight: var(--type-section-weight);
+    line-height: var(--type-section-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
+}
+.section-head__title .deco-block {
+    margin-right: 10px;
 }
 
 .section-head__note {
@@ -294,13 +374,12 @@ $dot-roles: (
     color: var(--color-link);
     font-size: 14px;
     text-decoration: none;
-
-    &:hover {
-        text-decoration: underline;
-    }
+}
+.section-head__more:hover {
+    text-decoration: underline;
 }
 
-// ---- Stat ------------------------------------------------------------------
+/* ---- Stat ------------------------------------------------------------------ */
 .stat {
     padding: 14px 16px;
     border-radius: var(--radius-note);
@@ -309,7 +388,12 @@ $dot-roles: (
 
 .stat__value {
     color: var(--color-text);
-    @include type(stat);
+    font-family: var(--font-display);
+    font-size: var(--type-stat-size);
+    font-weight: var(--type-stat-weight);
+    line-height: var(--type-stat-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
 }
 
 .stat__label {
@@ -327,7 +411,7 @@ $dot-roles: (
     gap: 10px;
 }
 
-// ---- Bar chart -------------------------------------------------------------
+/* ---- Bar chart ------------------------------------------------------------- */
 .bar-chart {
     display: flex;
     align-items: flex-end;
@@ -370,7 +454,7 @@ $dot-roles: (
     background: var(--color-accent);
 }
 
-// ---- Post row --------------------------------------------------------------
+/* ---- Post row -------------------------------------------------------------- */
 .post-rows {
     margin: 0;
     padding: 0;
@@ -388,12 +472,12 @@ $dot-roles: (
     padding: var(--space-4) 0;
     color: inherit;
     text-decoration: none;
-
-    &:hover .post-row__title {
-        color: var(--color-link);
-    }
-
-    @include mobile {
+}
+.post-row__link:hover .post-row__title {
+    color: var(--color-link);
+}
+@media (max-width: 768px) {
+    .post-row__link {
         grid-template-columns: 1fr;
         gap: var(--space-1);
         min-height: 44px;
@@ -411,7 +495,12 @@ $dot-roles: (
 .post-row__title {
     display: block;
     color: var(--color-text);
-    @include type(row-title);
+    font-family: var(--font-display);
+    font-size: var(--type-row-title-size);
+    font-weight: var(--type-row-title-weight);
+    line-height: var(--type-row-title-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
     transition: color var(--dur) var(--ease);
 }
 
@@ -419,7 +508,10 @@ $dot-roles: (
     display: block;
     margin-top: 2px;
     color: var(--color-text-secondary);
-    @include type(summary);
+    font-family: var(--font-sans);
+    font-size: var(--type-summary-size);
+    font-weight: var(--type-summary-weight);
+    line-height: var(--type-summary-leading);
     line-height: 1.7;
 }
 
@@ -437,7 +529,7 @@ $dot-roles: (
     font-size: 12px;
 }
 
-// ---- Post card -------------------------------------------------------------
+/* ---- Post card ------------------------------------------------------------- */
 .post-card {
     height: 100%;
     border-radius: var(--radius-card);
@@ -446,20 +538,20 @@ $dot-roles: (
     transition:
         transform var(--dur) var(--ease),
         box-shadow var(--dur) var(--ease);
-
-    &:hover,
-    &:focus-within {
-        transform: translate(-2px, -2px);
-        box-shadow: var(--shadow-offset-hover);
-    }
-
-    // §5: with reduced motion only the shadow color changes
-    @media (prefers-reduced-motion: reduce) {
-        &:hover,
-        &:focus-within {
-            transform: none;
-            box-shadow: 5px 5px 0 var(--tag-color, var(--color-accent));
-        }
+}
+.post-card:hover,
+.post-card:focus-within {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-offset-hover);
+}
+.post-card {
+    /* §5: with reduced motion only the shadow color changes */
+}
+@media (prefers-reduced-motion: reduce) {
+    .post-card:hover,
+    .post-card:focus-within {
+        transform: none;
+        box-shadow: 5px 5px 0 var(--tag-color, var(--color-accent));
     }
 }
 
@@ -481,25 +573,40 @@ $dot-roles: (
     gap: var(--space-2);
     color: var(--color-text-secondary);
     font-size: 12.5px;
-
-    time {
-        font-family: var(--font-mono);
-        font-variant-numeric: tabular-nums;
-    }
+}
+.post-card__meta time {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 .post-card__title {
     margin: 0;
     color: var(--color-text);
-    @include type(card-title);
+    font-family: var(--font-display);
+    font-size: var(--type-card-title-size);
+    font-weight: var(--type-card-title-weight);
+    line-height: var(--type-card-title-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
 }
 
 .post-card--l .post-card__title {
-    @include type(card-title-l);
-
-    // One column below 769px: the large card reads like the others
-    @include mobile {
-        @include type(card-title);
+    font-family: var(--font-display);
+    font-size: var(--type-card-title-l-size);
+    font-weight: var(--type-card-title-l-weight);
+    line-height: var(--type-card-title-l-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
+    /* One column below 769px: the large card reads like the others */
+}
+@media (max-width: 768px) {
+    .post-card--l .post-card__title {
+        font-family: var(--font-display);
+        font-size: var(--type-card-title-size);
+        font-weight: var(--type-card-title-weight);
+        line-height: var(--type-card-title-leading);
+        font-feature-settings: "palt";
+        letter-spacing: var(--tracking-display);
     }
 }
 
@@ -515,7 +622,7 @@ $dot-roles: (
     padding-top: 6px;
 }
 
-// ---- Author card -----------------------------------------------------------
+/* ---- Author card ----------------------------------------------------------- */
 .author-card__head {
     display: flex;
     align-items: center;
@@ -553,7 +660,7 @@ $dot-roles: (
     gap: var(--space-2);
 }
 
-// Avatar ring used by brand, author card and profile card
+/* Avatar ring used by brand, author card and profile card */
 .avatar-ring {
     display: block;
     flex-shrink: 0;
@@ -562,7 +669,7 @@ $dot-roles: (
     object-fit: cover;
 }
 
-// ---- Share -----------------------------------------------------------------
+/* ---- Share ----------------------------------------------------------------- */
 .share {
     display: flex;
     gap: var(--space-2);
@@ -571,12 +678,12 @@ $dot-roles: (
     list-style: none;
 }
 
-// Copying needs JS (§5-4)
+/* Copying needs JS (§5-4) */
 html:not(.js) [data-copy-link] {
     display: none;
 }
 
-// One of the three icons shows at a time, chosen by data-copy-state from main.js.
+/* One of the three icons shows at a time, chosen by data-copy-state from main.js. */
 .share__copy-icon {
     display: inline-flex;
 }
@@ -587,25 +694,23 @@ html:not(.js) [data-copy-link] {
     display: none;
 }
 
-// Scoped under .share so the state color matches the icon-button :hover
-// specificity and wins by source order while the pointer is still on the button.
+/* Scoped under .share so the state color matches the icon-button :hover
+   specificity and wins by source order while the pointer is still on the button. */
 .share [data-copy-state="copied"] {
     color: var(--color-green);
-
-    .share__copy-icon--copied {
-        display: inline-flex;
-    }
+}
+.share [data-copy-state="copied"] .share__copy-icon--copied {
+    display: inline-flex;
 }
 
 .share [data-copy-state="failed"] {
     color: var(--color-red);
-
-    .share__copy-icon--failed {
-        display: inline-flex;
-    }
+}
+.share [data-copy-state="failed"] .share__copy-icon--failed {
+    display: inline-flex;
 }
 
-// ---- Talks (PDF list) -------------------------------------------------------
+/* ---- Talks (PDF list) ------------------------------------------------------- */
 .talks {
     margin: 0;
     padding: 0;
@@ -619,14 +724,32 @@ html:not(.js) [data-copy-link] {
     padding: 10px 0;
     color: inherit;
     text-decoration: none;
-
-    &:hover .talks__title {
-        color: var(--color-link);
-    }
+}
+.talks__link:hover .talks__title {
+    color: var(--color-link);
 }
 
 .talks__icon {
-    @include icon-button(var(--color-bg));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        color var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+}
+.talks__icon:hover {
+    color: var(--color-text);
+}
+.talks__icon {
     flex: none;
     width: 40px;
     height: 40px;
@@ -660,7 +783,7 @@ html:not(.js) [data-copy-link] {
     font-size: 12.5px;
 }
 
-// ---- Social links ------------------------------------------------------------
+/* ---- Social links ------------------------------------------------------------ */
 .social-links {
     display: flex;
     flex-wrap: wrap;

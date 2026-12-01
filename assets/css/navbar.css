@@ -1,0 +1,423 @@
+/* Site header, theme toggle and mobile menu (§3.1, §3.2).
+   Progressive enhancement: html.js is set by an inline script in
+   partials/meta/standard.html. Without it the nav list stays visible and the
+   toggle buttons stay hidden. */
+.site-header {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--header-h);
+}
+
+/* ---- Brand --------------------------------------------------------------- */
+.brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.brand__text {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+}
+
+.brand__dot {
+    color: var(--color-accent);
+}
+
+.brand__avatar {
+    width: 32px;
+    height: 32px;
+}
+
+/* ---- Desktop nav pills ------------------------------------------------------- */
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: var(--font-display);
+    font-size: var(--type-control-size);
+    font-weight: var(--type-control-weight);
+    line-height: var(--type-control-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
+    text-decoration: none;
+    transition:
+        background-color var(--dur) var(--ease),
+        color var(--dur) var(--ease);
+}
+.nav-pill:hover {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+.nav-pill[aria-current="page"] {
+    background: var(--color-nav-current-bg);
+    color: var(--color-accent);
+}
+.nav-pill:focus-visible {
+    outline-offset: 4px;
+}
+
+.site-header__actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.site-header__rss {
+    width: 40px;
+    height: 40px;
+}
+
+/* ---- Theme toggle ------------------------------------------------------------ */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    /* Theme switching needs JS */
+}
+html:not(.js) .theme-toggle {
+    display: none;
+}
+
+.theme-icon {
+    display: inline-flex;
+}
+
+/* Show the icon of the current theme. Before JS sets data-theme the
+   tokens follow prefers-color-scheme, so the icons do the same. */
+.theme-icon--sun {
+    display: none;
+}
+
+:root[data-theme="alucard"] .theme-icon--moon {
+    display: none;
+}
+:root[data-theme="alucard"] .theme-icon--sun {
+    display: inline-flex;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .theme-icon--moon {
+        display: none;
+    }
+    :root:not([data-theme]) .theme-icon--sun {
+        display: inline-flex;
+    }
+}
+/* Segmented control in the mobile menu */
+.theme-switch {
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-radius: var(--radius-code);
+    background: var(--color-surface);
+}
+
+.theme-switch__option {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+}
+.theme-switch__option[aria-pressed="true"] {
+    background: var(--color-bg);
+    box-shadow: 0 0 0 1px var(--color-border);
+    color: var(--color-text);
+}
+
+/* ---- Menu toggle ------------------------------------------------------------- */
+.menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        color var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+}
+.menu-toggle:hover {
+    color: var(--color-text);
+}
+.menu-toggle {
+    display: none;
+    border-radius: var(--radius-code);
+    color: var(--color-text);
+}
+
+/* ---- Mobile menu overlay ----------------------------------------------------- */
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: var(--color-bg);
+}
+.mobile-menu[hidden] {
+    display: none;
+}
+
+.mobile-menu__bar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 var(--space-2) 0 var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+}
+.mobile-menu__bar .brand__text {
+    font-size: 16px;
+}
+
+.mobile-menu__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        color var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+}
+.mobile-menu__close:hover {
+    color: var(--color-text);
+}
+.mobile-menu__close {
+    color: var(--color-text);
+}
+
+.mobile-menu__nav {
+    padding: var(--space-5) 14px 0;
+}
+
+.mobile-menu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mobile-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: var(--space-3) 14px;
+    border-radius: var(--radius-note);
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-decoration: none;
+}
+.mobile-menu__link[aria-current="page"] {
+    background: var(--color-nav-current-bg);
+    color: var(--color-accent);
+}
+
+.mobile-menu__count {
+    margin-left: auto;
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.mobile-menu__section {
+    padding: var(--space-5) 28px 0;
+}
+
+.mobile-menu__heading {
+    margin: 0 0 10px;
+    color: var(--color-text-secondary);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.mobile-menu__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: auto;
+    padding: var(--space-6) 28px var(--space-8);
+}
+.mobile-menu__footer .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        color var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+}
+.mobile-menu__footer .social-links a:hover {
+    color: var(--color-text);
+}
+
+/* Lock page scroll while the overlay is open */
+body.menu-is-open {
+    overflow: hidden;
+}
+
+/* ---- ≤768px ------------------------------------------------------------------ */
+@media (max-width: 768px) {
+    .site-header__inner {
+        gap: var(--space-2);
+        padding-right: var(--space-2);
+    }
+    .brand__text {
+        font-size: 16px;
+    }
+    .brand__avatar {
+        width: 30px;
+        height: 30px;
+    }
+    /* Without JS the nav list wraps under the brand (nothing is unreachable) */
+    html:not(.js) .site-header__inner {
+        flex-wrap: wrap;
+        padding-top: var(--space-2);
+        padding-bottom: var(--space-2);
+    }
+    html:not(.js) .site-nav {
+        width: 100%;
+        margin: 0;
+    }
+    html.js .site-header {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+    }
+    html.js body {
+        padding-top: var(--header-h);
+    }
+    html.js .site-header__inner {
+        height: var(--header-h);
+    }
+    html.js .site-nav,
+    html.js .site-header__rss {
+        display: none;
+    }
+    html.js .site-header__actions {
+        margin-left: auto;
+        gap: 0;
+    }
+    html.js .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-icon);
+        background: transparent;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+            color var(--dur) var(--ease),
+            background-color var(--dur) var(--ease);
+    }
+    html.js .theme-toggle:hover {
+        color: var(--color-text);
+    }
+    html.js .theme-toggle {
+        border-radius: var(--radius-code);
+    }
+    html.js .theme-toggle__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    html.js .menu-toggle {
+        display: inline-flex;
+    }
+}
+/* The overlay only exists for the mobile layout */
+@media (min-width: 769px) {
+    .mobile-menu {
+        display: none;
+    }
+}

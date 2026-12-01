@@ -1,13 +1,12 @@
-@use "variables" as *;
-
 .list-page {
     padding-bottom: 72px;
 }
 
 .list-page__header {
     padding: 56px 0 28px;
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .list-page__header {
         padding: 32px 0 20px;
     }
 }
@@ -15,7 +14,12 @@
 .list-page__title {
     margin: 0;
     color: var(--color-accent);
-    @include type(page-title);
+    font-family: var(--font-display);
+    font-size: var(--type-page-title-size);
+    font-weight: var(--type-page-title-weight);
+    line-height: var(--type-page-title-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
 }
 
 .list-page__title--purple {
@@ -30,8 +34,9 @@
 
 .list-page__filters {
     margin-bottom: 32px;
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .list-page__filters {
         flex-wrap: nowrap;
         overflow-x: auto;
         padding: 6px 0;
@@ -41,8 +46,9 @@
 
 .list-page__year {
     margin-bottom: 44px;
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .list-page__year {
         margin-bottom: 32px;
     }
 }
@@ -52,18 +58,18 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 4px;
-
-    h2 {
-        margin: 0;
-        color: var(--color-accent);
-        font-family: var(--font-display);
-        font-size: 30px;
-        font-weight: 800;
-        line-height: 1.2;
-
-        @include mobile {
-            font-size: 26px;
-        }
+}
+.list-page__year-heading h2 {
+    margin: 0;
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+@media (max-width: 768px) {
+    .list-page__year-heading h2 {
+        font-size: 26px;
     }
 }
 
@@ -80,8 +86,9 @@
 
 .list-page__year .post-row__link {
     grid-template-columns: 56px minmax(0, 1fr);
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .list-page__year .post-row__link {
         grid-template-columns: minmax(0, 1fr);
     }
 }
@@ -95,21 +102,19 @@
     margin: 0;
     padding: 0;
     list-style: none;
-
-    a {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 8px 0;
-        border-top: 1px dashed var(--color-border);
-        color: var(--color-text);
-        text-decoration: none;
-    }
-
-    span:last-child {
-        color: var(--color-text-secondary);
-        font-size: 13px;
-    }
+}
+.list-page__year-links a {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px dashed var(--color-border);
+    color: var(--color-text);
+    text-decoration: none;
+}
+.list-page__year-links span:last-child {
+    color: var(--color-text-secondary);
+    font-size: 13px;
 }
 
 .list-page__popular {
@@ -118,15 +123,13 @@
     color: var(--color-accent);
     font-family: var(--font-display);
     font-weight: 700;
-
-    li + li {
-        margin-top: 12px;
-    }
-
-    a {
-        color: var(--color-text);
-        text-decoration: none;
-    }
+}
+.list-page__popular li + li {
+    margin-top: 12px;
+}
+.list-page__popular a {
+    color: var(--color-text);
+    text-decoration: none;
 }
 
 .list-page__year-links a:hover,
@@ -139,8 +142,9 @@
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 40px;
     align-items: start;
-
-    @include below-sidebar {
+}
+@media (max-width: 1099px) {
+    .list-page__layout {
         grid-template-columns: minmax(0, 1fr);
     }
 }

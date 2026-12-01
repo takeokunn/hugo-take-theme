@@ -1,0 +1,139 @@
+/* Code: inline code, code blocks and Chroma containers (§2.4).
+   Token colors live at the end of tokens.css (.highlight rules); this file
+   only lays out the blocks. Requires markup.highlight.noClasses = false. */
+code,
+kbd,
+pre,
+samp {
+    font-family: var(--font-mono);
+}
+
+/* Inline code: ligatures off (§2.3) */
+:not(pre) > code {
+    padding: 2px 6px;
+    border: 1px solid var(--color-code-inline-bg);
+    border-radius: var(--radius-inline);
+    background: var(--color-code-inline-bg);
+    color: var(--color-code-inline);
+    font-size: 0.86em;
+    font-variant-ligatures: none;
+    white-space: pre-wrap;
+}
+
+kbd {
+    border-color: var(--color-code-inline-bg);
+    background: var(--color-code-inline-bg);
+    color: var(--color-code-inline);
+}
+
+pre {
+    margin: var(--space-6) 0;
+    padding: 20px 22px;
+    overflow-x: auto;
+    border-radius: var(--radius-code);
+    background: var(--color-code-block);
+    color: var(--color-text);
+    tab-size: 4;
+    /* Code blocks: ligatures on (§2.3) */
+}
+pre > code {
+    display: block;
+    font-size: 14px;
+    line-height: 1.75;
+    font-variant-ligatures: contextual;
+    white-space: pre;
+}
+
+.highlight {
+    position: relative;
+    margin: 28px 0;
+}
+.highlight > pre,
+.highlight > .chroma {
+    margin: 0;
+}
+.highlight {
+    /* lineNos wraps the table in <div class="chroma"> instead of <pre> */
+}
+.highlight > div.chroma {
+    overflow-x: auto;
+    border-radius: var(--radius-code);
+    background: var(--color-code-block);
+}
+.highlight {
+    /* Language label, top right (code[data-lang] is emitted by Hugo) */
+}
+.highlight code[data-lang]::before {
+    content: attr(data-lang);
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    color: var(--color-text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1;
+    pointer-events: none;
+}
+.highlight {
+    /* lineNos = true (table mode) */
+}
+.highlight .lntable {
+    width: auto;
+    min-width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+    border: 0;
+}
+.highlight .lntable td {
+    padding: 0;
+    border: 0;
+    vertical-align: top;
+}
+.highlight .lntable pre {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.highlight .lntd:first-child {
+    width: 1%;
+    padding: 0 12px 0 0;
+    border-right: 1px solid var(--color-border);
+    color: var(--color-text-tertiary);
+    text-align: right;
+    user-select: none;
+}
+.highlight .lntd:last-child {
+    padding-left: 14px;
+}
+.highlight .lnt,
+.highlight .ln {
+    display: block;
+    color: var(--color-text-tertiary);
+    font-size: 13px;
+    user-select: none;
+}
+.highlight {
+    /* lineNos = inline */
+}
+.highlight .ln {
+    display: inline-block;
+    margin-right: 12px;
+}
+.highlight {
+    /* Highlighted lines (hl_lines) */
+}
+.highlight .hl {
+    display: block;
+    background: color-mix(in srgb, var(--color-selection) 60%, transparent);
+}
+
+/* Wrapper with line numbers gets the bordered frame from the Content sheet */
+.highlight:has(.lntable) {
+    margin: var(--space-6) 0;
+}
+.highlight:has(.lntable) > .chroma {
+    padding: 18px 20px 18px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+}

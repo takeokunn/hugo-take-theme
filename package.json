@@ -6,8 +6,8 @@
   "scripts": {
     "lint": "run-s lint:stylelint lint:secretlint",
     "lint:fix": "run-s lint:stylelint:fix",
-    "lint:stylelint": "stylelint 'assets/sass/**/*.scss'",
-    "lint:stylelint:fix": "stylelint --fix 'assets/sass/**/*.scss'",
+    "lint:stylelint": "stylelint 'assets/css/**/*.css'",
+    "lint:stylelint:fix": "stylelint --fix 'assets/css/**/*.css'",
     "lint:secretlint": "secretlint '**/*'",
     "lint:html": "html-validate 'result/**/*.html'",
     "test:visual": "playwright test"
@@ -17,13 +17,10 @@
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "html-validate": "^11.24.0",
     "npm-run-all2": "^9.1.0",
-    "postcss-scss": "^4.0.9",
     "prettier": "^3.10.1",
-    "sass": "^1.108.2",
     "secretlint": "^14.1.0",
     "stylelint": "^18.1.0",
-    "stylelint-prettier": "^5.1.0",
-    "stylelint-scss": "^7.5.0"
+    "stylelint-prettier": "^5.1.0"
   },
   "type": "module"
 }

@@ -1,8 +1,6 @@
-@use "variables" as *;
-
-// Mobile overrides for layout tokens (_tokens.scss documents both values).
-:root {
-    @include mobile {
+/* Mobile overrides for layout tokens (tokens.css documents both values). */
+@media (max-width: 768px) {
+    :root {
         --gutter: 16px;
         --header-h: 60px;
     }
@@ -20,7 +18,7 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
-// Accessibility: honor OS-level reduced motion preference
+/* Accessibility: honor OS-level reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -31,7 +29,6 @@ html {
         scroll-behavior: auto !important;
     }
 }
-
 body,
 h1,
 h2,
@@ -55,8 +52,8 @@ figure {
 body {
     min-height: 100vh;
     overflow-x: hidden;
-    // hidden turns body into a scroll container (html already carries hidden), which
-    // stops position: sticky; clip crops the same way without one.
+    /* hidden turns body into a scroll container (html already carries hidden), which
+     stops position: sticky; clip crops the same way without one. */
     overflow-x: clip;
     position: relative;
     color: var(--color-text);
@@ -69,13 +66,13 @@ body {
     -webkit-font-smoothing: antialiased;
     font-kerning: normal;
     text-rendering: optimizeLegibility;
-    // Japanese line breaking (§2.3)
+    /* Japanese line breaking (§2.3) */
     line-break: strict;
     overflow-wrap: anywhere;
     text-wrap: pretty;
 }
 
-// Display face: headings and every element tagged .font-display (§2.3)
+/* Display face: headings and every element tagged .font-display (§2.3) */
 h1,
 h2,
 h3,
@@ -100,7 +97,7 @@ h6 {
     scroll-margin-top: calc(var(--header-h) + var(--space-4));
 }
 
-// Dates and counts: monospaced tabular figures (§2.3)
+/* Dates and counts: monospaced tabular figures (§2.3) */
 .num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
@@ -111,7 +108,7 @@ b {
     font-weight: 700;
 }
 
-// em is not italicised in Japanese text (§2.3)
+/* em is not italicised in Japanese text (§2.3) */
 em {
     font-style: normal;
     font-weight: 500;
@@ -202,13 +199,13 @@ kbd {
     color: var(--color-text);
 }
 
-// Accessibility: consistent keyboard focus indicator (§8)
+/* Accessibility: consistent keyboard focus indicator (§8) */
 :focus-visible {
     outline: var(--focus-ring);
     outline-offset: var(--focus-offset);
 }
 
-// Accessibility: visually hidden but available to screen readers
+/* Accessibility: visually hidden but available to screen readers */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -221,7 +218,7 @@ kbd {
     border: 0;
 }
 
-// Accessibility: skip link - first focusable element, visible on focus
+/* Accessibility: skip link - first focusable element, visible on focus */
 .skip-link {
     position: absolute;
     top: -100px;
@@ -233,13 +230,12 @@ kbd {
     color: var(--color-bg);
     font-weight: 700;
     text-decoration: none;
-
-    &:focus {
-        top: 0;
-    }
+}
+.skip-link:focus {
+    top: 0;
 }
 
-// Page width helper shared by header, footer, home and list pages
+/* Page width helper shared by header, footer, home and list pages */
 .container {
     max-width: calc(var(--container) + var(--gutter) * 2);
     margin-right: auto;
@@ -248,11 +244,9 @@ kbd {
     padding-left: var(--gutter);
 }
 
-// GitHub Gist: drop table borders inside embeds
-.gist {
-    table,
-    tr,
-    td {
-        border: 0;
-    }
+/* GitHub Gist: drop table borders inside embeds */
+.gist table,
+.gist tr,
+.gist td {
+    border: 0;
 }

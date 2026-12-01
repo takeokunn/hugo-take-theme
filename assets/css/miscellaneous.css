@@ -1,26 +1,22 @@
-// Animation fade-in
+/* Animation fade-in */
 @keyframes fadein {
     0% {
         opacity: 0.2;
     }
-
     100% {
         opacity: 1;
     }
 }
-
-// Animation blur
+/* Animation blur */
 @keyframes blur {
     0% {
         filter: blur(0px);
     }
-
     100% {
         filter: blur(4px);
     }
 }
-
-// Responsive embed video
+/* Responsive embed video */
 .embed-responsive {
     height: 0;
     max-width: 100%;
@@ -28,43 +24,41 @@
     position: relative;
     padding-bottom: 56.25%;
     margin-top: 20px;
-
-    iframe,
-    object,
-    embed {
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        position: absolute;
-    }
+}
+.embed-responsive iframe,
+.embed-responsive object,
+.embed-responsive embed {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    position: absolute;
 }
 
-// 404 page
+/* 404 page */
 .main-404 {
     padding: 9rem 0;
     text-align: center;
 }
 
-// Responsive YouTube embed (styles moved out of the shortcode for CSP-friendliness)
+/* Responsive YouTube embed (styles moved out of the shortcode for CSP-friendliness) */
 .youtube-container {
     position: relative;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16/9;
     max-width: 100%;
     overflow: hidden;
     margin: 1.5rem 0;
     border-radius: 0.6rem;
-
-    iframe {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-    }
+}
+.youtube-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
 }
 
-// Divider above the comments section
+/* Divider above the comments section */
 .comments-divider {
     margin-top: 40px;
     margin-bottom: 40px;
