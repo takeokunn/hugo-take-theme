@@ -1,47 +1,5 @@
-/* Animation fade-in */
-@keyframes fadein {
-    0% {
-        opacity: 0.2;
-    }
-    100% {
-        opacity: 1;
-    }
-}
-/* Animation blur */
-@keyframes blur {
-    0% {
-        filter: blur(0px);
-    }
-    100% {
-        filter: blur(4px);
-    }
-}
-/* Responsive embed video */
-.embed-responsive {
-    height: 0;
-    max-width: 100%;
-    overflow: hidden;
-    position: relative;
-    padding-bottom: 56.25%;
-    margin-top: 20px;
-}
-.embed-responsive iframe,
-.embed-responsive object,
-.embed-responsive embed {
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    position: absolute;
-}
-
-/* 404 page */
-.main-404 {
-    padding: 9rem 0;
-    text-align: center;
-}
-
-/* Responsive YouTube embed (styles moved out of the shortcode for CSP-friendliness) */
+/* youtube shortcode. The styles live here instead of a style attribute so a
+   Content-Security-Policy without 'unsafe-inline' allows them. */
 .youtube-container {
     position: relative;
     aspect-ratio: 16/9;
