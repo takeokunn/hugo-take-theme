@@ -33,3 +33,9 @@ Com `uploadDate`, o shortcode também emite dados estruturados `VideoObject`:
 ## Shortcode Simples do Vimeo
 
 {{< vimeo_simple 48912912 >}}
+
+---
+
+## Imagem em static/
+
+![Quatro faixas verticais nas cores rosa, ciano, roxo e verde](/images/stripes.png)
