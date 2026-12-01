@@ -36,7 +36,7 @@
     {{- $manifest := dict
         "name" site.Title
         "short_name" site.Title
-        "lang" site.Language.LanguageCode
+        "lang" (or site.Language.Locale site.Language.Lang)
         "start_url" site.Home.RelPermalink
         "display" "browser"
         "background_color" "#282a36"
