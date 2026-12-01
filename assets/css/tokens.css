@@ -101,12 +101,12 @@
 :root {
     --font-display:
         "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Noto Sans JP",
-        sans-serif; /* 700 / 800 (500 for small numerals) */
+        sans-serif; /* 700 / 800 (500 for small numerals); served by fonts.css */
     --font-sans:
         "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-        "Yu Gothic UI", Meiryo, system-ui, sans-serif; /* 400 / 500 / 700 */
+        "Yu Gothic UI", Meiryo, system-ui, sans-serif; /* 400 / 500 / 700; installed fonts only */
     --font-mono:
-        "Fira Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; /* 400 / 500 */
+        "Fira Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; /* 400 / 500; served by fonts.css */
     --tracking-body: 0.02em;
     --tracking-display: 0.01em;
     --lh-body: 1.8; /* UI text */

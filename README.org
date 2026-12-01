@@ -22,7 +22,6 @@ mainSections = ["posts"]
 featuredArticles = ["/posts/table-of-content", "/posts/markdown-syntax", "/posts/rich-content"]
 popularPosts = []  # an empty list hides the Popular panel
 editURL = "https://github.com/OWNER/REPO/edit/main/content"
-selfHostFonts = false
 
 [params.author]
 name = "Author"
@@ -60,7 +59,6 @@ event = "Event name 2024"
 | =featuredArticles= | Site-relative URL paths of up to three articles shown under "Featured" on Home. |
 | =popularPosts= | Paths shown under "Popular" in the Posts sidebar. An empty list hides the panel. |
 | =editURL= | Base URL of the "edit this page" link. The article's path relative to =content/=, such as =posts/x/index.md=, is appended. |
-| =selfHostFonts= | When =true=, the theme links the site's own =static/fonts/fonts.css= instead of Google Fonts. The theme does not ship that file; the site must provide it with the @font-face rules for the three families. |
 | =author.name= | Name in the header brand and the footer. |
 | =author.role= | Role line on Home and About. |
 | =author.bio= | Bio in the footer and the author card. |
@@ -100,6 +98,10 @@ When you add or rename a key, change all three files so they hold the same keys.
 The theme has two palettes: Dracula (dark, the default) and Alucard (light). The header button and the mobile menu switch between them and save the choice in =localStorage= under =theme=. Without a saved choice, the theme follows the OS =prefers-color-scheme= setting. An inline script in =layouts/_partials/meta/standard.html= sets =data-theme= on =<html>= before the first paint.
 
 Colors are CSS custom properties defined in =assets/css/tokens.css=. Use the role names (for example =--color-text= or =--color-surface=) in other CSS files instead of hex colors.
+
+** Fonts
+
+Headings use M PLUS Rounded 1c and code uses Fira Code. The theme ships both as WOFF2 files under =assets/fonts/= and declares them in =assets/css/fonts.css=, so pages make no request to a font service. Each page preloads the Latin and kana files of the two heading weights. Each M PLUS Rounded 1c weight is split into about 120 files by character range, and a browser downloads only the files that cover the characters on the page. Body text uses fonts installed on the reader's device. Both fonts are under the SIL Open Font License; the license files sit next to the fonts.
 
 ** About page
 
