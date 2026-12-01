@@ -92,7 +92,7 @@ When you add or rename a key, change all three files so they hold the same keys.
 
 ** Theme switching
 
-The theme has two palettes: Dracula (dark, the default) and Alucard (light). The header button and the mobile menu switch between them and save the choice in =localStorage= under =theme=. Without a saved choice, the theme follows the OS =prefers-color-scheme= setting. An inline script in =layouts/partials/meta/standard.html= sets =data-theme= on =<html>= before the first paint.
+The theme has two palettes: Dracula (dark, the default) and Alucard (light). The header button and the mobile menu switch between them and save the choice in =localStorage= under =theme=. Without a saved choice, the theme follows the OS =prefers-color-scheme= setting. An inline script in =layouts/_partials/meta/standard.html= sets =data-theme= on =<html>= before the first paint.
 
 Colors are CSS custom properties defined in =assets/sass/_tokens.scss=. Use the role names (for example =--color-text= or =--color-surface=) in other Sass files instead of hex colors.
 

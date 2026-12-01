@@ -1,7 +1,7 @@
 // Post page (§4.2): header, key points, article body (.prose), closing bar,
 // previous / next, related posts and the sidebar. The table of contents lives in
 // _tableOfContent.scss, code blocks in _code.scss, shared parts in _components.scss.
-// Markup: layouts/_default/single.html. Canvas: Post*, Content*.
+// Markup: layouts/page.html. Canvas: Post*, Content*.
 @use "variables" as *;
 
 // ---- Page shell ---------------------------------------------------------
