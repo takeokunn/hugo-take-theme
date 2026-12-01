@@ -1,10 +1,9 @@
-@use "variables" as *;
-
 .not-found {
     padding-top: 72px;
     text-align: center;
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .not-found {
         padding-top: 40px;
     }
 }
@@ -15,35 +14,33 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0.02em;
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .not-found__number {
         font-size: 120px;
     }
-
-    span {
-        display: inline-block;
-    }
-
-    span:nth-child(1) {
-        transform: rotate(-6deg);
-    }
-
-    span:nth-child(2) {
-        color: var(--color-accent);
-        transform: rotate(4deg);
-    }
-
-    span:nth-child(3) {
-        transform: rotate(-3deg);
-    }
+}
+.not-found__number span {
+    display: inline-block;
+}
+.not-found__number span:nth-child(1) {
+    transform: rotate(-6deg);
+}
+.not-found__number span:nth-child(2) {
+    color: var(--color-accent);
+    transform: rotate(4deg);
+}
+.not-found__number span:nth-child(3) {
+    transform: rotate(-3deg);
 }
 
 .not-found__title {
     margin: 20px 0 8px;
     font-size: 30px;
     line-height: 1.5;
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .not-found__title {
         font-size: 24px;
     }
 }
@@ -70,8 +67,9 @@
     margin-top: 28px;
     color: var(--color-text-secondary);
     font-size: 13px;
-
-    @media (pointer: coarse) {
+}
+@media (pointer: coarse) {
+    .not-found__tags {
         row-gap: 22px;
     }
 }
@@ -85,8 +83,9 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .not-found__cards {
         grid-template-columns: minmax(0, 1fr);
     }
 }

@@ -253,7 +253,7 @@
             box.classList.toggle('has-more', box.scrollTop + box.clientHeight < box.scrollHeight - 1);
         };
         const REVEAL_MARGIN = 24;
-        // Height of the bottom fade (.toc__scroll.has-more in _tableOfContent.scss):
+        // Height of the bottom fade (.toc__scroll.has-more in tableOfContent.css):
         // an entry under it is not counted as visible.
         const FADE_HEIGHT = 32;
         const revealIn = (box) => {

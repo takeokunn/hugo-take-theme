@@ -1,13 +1,12 @@
-@use "variables" as *;
-
 .home-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 340px;
     align-items: center;
     gap: 48px;
     padding: 56px 0 8px;
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .home-hero {
         grid-template-columns: 1fr;
         gap: 24px;
         padding-top: 32px;
@@ -28,41 +27,52 @@
 }
 
 .home-hero__title {
-    @include type(hero);
+    font-family: var(--font-display);
+    font-size: var(--type-hero-size);
+    font-weight: var(--type-hero-weight);
+    line-height: var(--type-hero-leading);
+    font-feature-settings: "palt";
+    letter-spacing: var(--tracking-display);
     margin: 0;
-
-    span {
-        color: var(--color-accent);
-    }
+}
+.home-hero__title span {
+    color: var(--color-accent);
 }
 
 .home-hero__bio {
-    @include type(lead);
+    font-family: var(--font-sans);
+    font-size: var(--type-lead-size);
+    font-weight: var(--type-lead-weight);
+    line-height: var(--type-lead-leading);
     max-width: 560px;
     margin: 16px 0 0;
     color: var(--color-text-secondary);
 }
 
-// The gap above the buttons lives here so it holds when author.bio is empty
+/* The gap above the buttons lives here so it holds when author.bio is empty */
 .home-hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 22px;
 }
+
 .home-profile {
     padding: 22px;
 }
+
 .home-profile__author {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 16px;
 }
+
 .home-profile__author strong {
     font-family: var(--font-display);
     font-weight: 800;
 }
+
 .home-profile__avatar {
     width: 56px;
     height: 56px;
@@ -70,39 +80,46 @@
     border-radius: 50%;
     object-fit: cover;
 }
+
 .home-profile__role {
     color: var(--color-text-secondary);
     font-size: 12.5px;
 }
+
 .home-profile__social {
     margin-top: 14px;
 }
+
 .home-featured {
     margin-top: 56px;
 }
+
 .home-featured__grid {
     display: grid;
     grid-template-columns: 1.3fr 1fr 1fr;
     gap: 16px;
 }
+
 .home-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
     gap: 40px;
     margin-top: 56px;
 }
+
 .home-sidebar {
     display: grid;
     align-content: start;
     gap: 20px;
 }
+
 .home-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
-@include mobile {
+@media (max-width: 768px) {
     .home-featured {
         margin-top: 40px;
     }

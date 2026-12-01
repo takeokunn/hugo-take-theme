@@ -1,6 +1,4 @@
-// Site footer (§3.3)
-@use "variables" as *;
-
+/* Site footer (§3.3) */
 .site-footer {
     margin-top: var(--space-24);
     background: var(--color-surface);
@@ -17,8 +15,9 @@
         minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1.2fr)
         auto;
     gap: var(--space-10);
-
-    @include mobile {
+}
+@media (max-width: 768px) {
+    .site-footer__grid {
         grid-template-columns: 1fr;
         gap: var(--space-8);
     }
@@ -45,29 +44,43 @@
     margin: 0;
     padding: 0;
     list-style: none;
-
-    a {
-        color: var(--color-text);
-        font-size: 14px;
-        line-height: 2.1;
-        text-decoration: none;
-
-        &:hover {
-            color: var(--color-link);
-        }
-    }
-
-    @include mobile {
-        a {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-        }
+}
+.site-footer__links a {
+    color: var(--color-text);
+    font-size: 14px;
+    line-height: 2.1;
+    text-decoration: none;
+}
+.site-footer__links a:hover {
+    color: var(--color-link);
+}
+@media (max-width: 768px) {
+    .site-footer__links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
     }
 }
 
 .site-footer .social-links a {
-    @include icon-button(var(--color-bg));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-icon);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        color var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+}
+.site-footer .social-links a:hover {
+    color: var(--color-text);
 }
 
 .site-footer__bottom {
@@ -80,8 +93,7 @@
     border-top: 1px solid var(--color-border);
     color: var(--color-text-secondary);
     font-size: 12.5px;
-
-    a {
-        color: var(--color-text);
-    }
+}
+.site-footer__bottom a {
+    color: var(--color-text);
 }
