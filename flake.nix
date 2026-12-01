@@ -59,6 +59,17 @@
 
         checks = {
           example-site = self.packages.${system}.example-site;
+
+          # SEO output of the rendered exampleSite: JSON-LD, canonical, robots, sitemap
+          seo =
+            pkgs.runCommand "hugo-take-theme-seo-check"
+              {
+                nativeBuildInputs = [ pkgs.python3 ];
+              }
+              ''
+                python3 -I ${./scripts/seo/check.py} ${self.packages.${system}.example-site} https://example.com/
+                touch $out
+              '';
         };
       }
     );
