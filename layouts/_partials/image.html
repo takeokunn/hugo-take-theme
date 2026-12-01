@@ -1,0 +1,49 @@
+{{- /* An <img> for a Markdown image or the figure shortcode. It gets width and height
+     (no layout shift) and, when lazy is true, loading="lazy".
+     Args (dict): page, destination, alt, title, lazy, and optional width and height.
+     Either of the last two replaces both of the image's own dimensions, so a given
+     width alone does not pair with a height of another aspect ratio.
+       page resource or assets/ file  WebP srcset at 480/800/1200/1600px, capped
+                                      at the image's own width; GIF and SVG as is
+       static/ file                   original file, size read with imageConfig
+       external URL or missing file   original URL without a size */ -}}
+{{- $u := urls.Parse .destination -}}
+{{- $src := .destination -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- $srcset := slice -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- $resource := .page.Resources.Get $path -}}
+  {{- if not $resource }}{{ $resource = resources.Get (strings.TrimPrefix "/" $path) }}{{ end -}}
+  {{- with $resource -}}
+    {{- $src = .RelPermalink -}}
+    {{- /* Width is 0 when the content does not match the extension, such as a JPEG
+         named .png; such a file is served as is. */ -}}
+    {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 0) -}}
+      {{- $width = .Width -}}
+      {{- $height = .Height -}}
+      {{- $original := . -}}
+      {{- range slice 480 800 1200 1600 -}}
+        {{- if lt . $original.Width -}}
+          {{- $srcset = $srcset | append (printf "%s %dw" ($original.Resize (printf "%dx webp" .)).RelPermalink .) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $full := $original.Resize (printf "%dx webp" $original.Width) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $full.RelPermalink $original.Width) -}}
+      {{- $src = $full.RelPermalink -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $static := path.Join "static" $u.Path -}}
+    {{- if and (fileExists $static) (in (slice ".jpg" ".jpeg" ".png" ".gif" ".webp") (lower (path.Ext $static))) -}}
+      {{- with imageConfig $static }}{{ $width = .Width }}{{ $height = .Height }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .alt }}"
+  {{- with .title }} title="{{ . }}"{{ end }}
+  {{- if or .width .height }}{{ $width = .width }}{{ $height = .height }}{{ end }}
+  {{- if $width }} width="{{ $width }}"{{ end }}{{ if $height }} height="{{ $height }}"{{ end }}
+  {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="(min-width: 680px) 680px, 100vw"{{ end }}
+  {{- if .lazy }} loading="lazy"{{ end }} decoding="async">
+{{- /**/ -}}

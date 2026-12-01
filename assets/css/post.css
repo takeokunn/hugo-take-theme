@@ -404,6 +404,9 @@
     color: var(--color-text-tertiary);
     font-size: 14px;
 }
+.prose figcaption p {
+    margin: 0;
+}
 .prose .footnotes {
     font-size: 14px;
 }

@@ -39,3 +39,7 @@ Com `uploadDate`, o shortcode também emite dados estruturados `VideoObject`:
 ## Imagem em static/
 
 ![Quatro faixas verticais nas cores rosa, ciano, roxo e verde](/images/stripes.png)
+
+## Shortcode figure
+
+{{< figure src="/images/stripes.png" alt="As mesmas quatro faixas dentro de uma figura" caption="Uma figura com *legenda*" >}}
