@@ -1,6 +1,6 @@
-/* Table of contents (§4.2). layouts/_partials/toc.html renders two variants and CSS
+/* Table of contents. layouts/_partials/toc.html renders two variants and CSS
    shows one: a sticky sidebar panel from 1100px, a <details> below it (no JS needed).
-   main.js marks the current link ([aria-current] / .is-current), earlier links
+   toc.js marks the current link ([aria-current] / .is-current), earlier links
    (.is-read) and writes --progress (0-100) on [data-toc-progress]. */
 .toc__nav {
     display: flex;
@@ -12,9 +12,9 @@
     min-height: 0;
     overflow-y: auto;
     scrollbar-width: thin;
-    /* main.js sets .has-more while entries remain below the visible part.
-     Keep the 32px in sync with FADE_HEIGHT in main.js. */
 }
+/* toc.js sets .has-more while entries remain below the visible part.
+   Keep the 32px in sync with FADE_HEIGHT in toc.js. */
 .toc__scroll.has-more {
     mask-image: linear-gradient(
         to bottom,
@@ -44,8 +44,8 @@
     font-weight: 400;
     line-height: 1.65;
     text-decoration: none;
-    /* Unread: border-colored dot */
 }
+/* Unread: border-colored dot */
 .toc__scroll a::before {
     content: "";
     position: absolute;
@@ -151,8 +151,8 @@
 }
 .toc--details .toc__scroll {
     max-height: 50vh;
-    /* 44px rows (§8) */
 }
+/* 44px rows */
 .toc--details .toc__scroll a {
     padding-block: 10px;
 }

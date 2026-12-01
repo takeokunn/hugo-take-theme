@@ -1,4 +1,4 @@
-/* Code: inline code, code blocks and Chroma containers (§2.4).
+/* Code: inline code, code blocks and Chroma containers.
    Token colors live at the end of tokens.css (.highlight rules); this file
    only lays out the blocks. Requires markup.highlight.noClasses = false. */
 code,
@@ -8,7 +8,7 @@ samp {
     font-family: var(--font-mono);
 }
 
-/* Inline code: ligatures off (§2.3) */
+/* Inline code: ligatures off */
 :not(pre) > code {
     padding: 2px 6px;
     border: 1px solid var(--color-code-inline-bg);
@@ -34,8 +34,8 @@ pre {
     background: var(--color-code-block);
     color: var(--color-text);
     tab-size: 4;
-    /* Code blocks: ligatures on (§2.3) */
 }
+/* Code blocks: ligatures on */
 pre > code {
     display: block;
     font-size: 14px;
@@ -123,7 +123,7 @@ pre > code {
     background: color-mix(in srgb, var(--color-selection) 60%, transparent);
 }
 
-/* Wrapper with line numbers gets the bordered frame from the Content sheet */
+/* lineNos table mode has no <pre>, so the frame goes on .chroma */
 .highlight:has(.lntable) {
     margin: var(--space-6) 0;
 }

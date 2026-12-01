@@ -1,4 +1,4 @@
-/* Site header, theme toggle and mobile menu (§3.1, §3.2).
+/* Site header, theme toggle and mobile menu.
    Progressive enhancement: html.js is set by an inline script in
    partials/meta/standard.html. Without it the nav list stays visible and the
    toggle buttons stay hidden. */
@@ -113,8 +113,8 @@
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
-    /* Theme switching needs JS */
 }
+/* Theme switching needs JS */
 html:not(.js) .theme-toggle {
     display: none;
 }

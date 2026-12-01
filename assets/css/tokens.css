@@ -1,9 +1,5 @@
-/* =====================================================================
-   hugo-take-theme — design tokens (pop, restrained color)
-   Source of truth: Design canvas "hugo-take-theme — 情報設計と全画面"
-   main.css imports this file first.
-   All text colors pass WCAG AA (4.5:1) on --color-bg and --color-code-block.
-   ===================================================================== */
+/* Design tokens. main.css imports this file first.
+   All text colors pass WCAG AA (4.5:1) on --color-bg and --color-code-block. */
 /* ---- Themes ---------------------------------------------------------
    <html data-theme="dracula|alucard">. Default follows prefers-color-scheme. */
 :root,
@@ -29,7 +25,7 @@
     --color-mark-bg: #f1fa8c;
     --color-mark-text: #282a36;
     --color-on-accent: #282a36;
-    --color-nav-current-bg: #48364c; /* pink を背景に混ぜた色 (文字比 4.6) */
+    --color-nav-current-bg: #48364c; /* pink mixed into the background; 4.6:1 against the text */
     color-scheme: dark;
 }
 
@@ -55,7 +51,7 @@
     --color-mark-bg: #f6e7a1;
     --color-mark-text: #1f1f1f;
     --color-on-accent: #fffbeb;
-    --color-nav-current-bg: #eed1cf; /* pink を背景に混ぜた色 (文字比 5.3) */
+    --color-nav-current-bg: #eed1cf; /* pink mixed into the background; 5.3:1 against the text */
     color-scheme: light;
 }
 
@@ -82,7 +78,7 @@
         --color-mark-bg: #f6e7a1;
         --color-mark-text: #1f1f1f;
         --color-on-accent: #fffbeb;
-        --color-nav-current-bg: #eed1cf; /* pink を背景に混ぜた色 (文字比 5.3) */
+        --color-nav-current-bg: #eed1cf; /* pink mixed into the background; 5.3:1 against the text */
         color-scheme: light;
     }
 }

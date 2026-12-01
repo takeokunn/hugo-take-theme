@@ -1,9 +1,7 @@
-// ---------------------------------------------------------------
-// Mobile menu (§3.2) - full-screen overlay opened by .menu-toggle
+// Mobile menu - full-screen overlay opened by .menu-toggle
 // (aria-expanded / aria-controls). Esc closes, Tab is trapped inside,
 // page scroll is locked, and focus returns to the toggle on close.
 // Without JS the overlay stays hidden and the nav list is visible.
-// ---------------------------------------------------------------
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export const setupMenu = () => {

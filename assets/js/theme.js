@@ -1,9 +1,7 @@
-// ---------------------------------------------------------------
-// Theme (§2.2, §5-1)
+// Theme
 // The inline script in _partials/meta/standard.html sets
 // <html data-theme> before first paint; this keeps the controls in
 // sync and persists the user's choice in localStorage.theme.
-// ---------------------------------------------------------------
 const THEMES = { dracula: 'Dracula', alucard: 'Alucard' };
 
 // data-theme is the single source of truth: the head script always sets it.

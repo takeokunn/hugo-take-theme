@@ -1,4 +1,4 @@
-{{- /* Table of contents (§4.2). Renders nothing when params.toc / front matter toc is false
+{{- /* Table of contents. Renders nothing when params.toc / front matter toc is false
      or the page has no headings in the configured level range.
      Args (dict):
        page     the page
@@ -8,7 +8,7 @@
      duplicated by the two variants, so the wrapper is stripped and the list is wrapped
      in a <nav data-toc> of our own; the heading links keep Hugo's unique ids.
      Both variants stay in the DOM and CSS picks one, so the layout needs no JS.
-     main.js fills [data-toc-progress] and marks the current link. */ -}}
+     toc.js fills [data-toc-progress] and marks the current link. */ -}}
 {{- $page := .page -}}
 {{- $enabled := true -}}
 {{- if isset site.Params "toc" }}{{ $enabled = site.Params.toc }}{{ end -}}

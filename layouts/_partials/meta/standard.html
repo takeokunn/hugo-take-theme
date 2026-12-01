@@ -1,9 +1,9 @@
 <meta charset="utf-8">
-{{- /* Theme (§2.2): decide data-theme before first paint to avoid a flash.
+{{- /* Theme: decide data-theme before first paint to avoid a flash.
      Order: saved choice (localStorage) > prefers-color-scheme. data-theme is always
-     set, even when storage is blocked, so CSS and main.js read the same value.
+     set, even when storage is blocked, so CSS and theme.js read the same value.
      theme-color: one meta per color scheme, so without JS the browser UI follows the OS.
-     With JS this script (and main.js on toggle) writes the chosen theme's color into
+     With JS this script (and theme.js on toggle) writes the chosen theme's color into
      both, so the UI follows the toggle. data-* hold the per-theme colors. */}}
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#282a36" data-dracula="#282a36" data-alucard="#fffbeb">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffbeb" data-dracula="#282a36" data-alucard="#fffbeb">

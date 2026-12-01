@@ -1,5 +1,5 @@
-/* Back-to-top button (§4.2). Shown only at ≤768px as a 48px pink circle; visibility
-   within that range is handled in main.js via the hidden attribute. */
+/* Back-to-top button. Shown only at ≤768px as a 48px pink circle; visibility
+   within that range is handled in goToTop.js via the hidden attribute. */
 /* Only animate scrolling for users who have not asked for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
     html {
