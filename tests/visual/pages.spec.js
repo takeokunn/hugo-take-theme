@@ -29,6 +29,17 @@ for (const url of pages(siteDir).sort()) {
         await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
         await page.goto(url, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
+        // The load event does not wait for loading="lazy" images, and the avatar is one,
+        // so a screenshot could show its frame without the picture. decode() rejects for
+        // the external images aborted above; those stay broken in both captures.
+        await page.evaluate(() =>
+            Promise.all(
+                [...document.images].map((img) => {
+                    img.loading = 'eager';
+                    return img.decode().catch(() => {});
+                })
+            )
+        );
         await expect(page).toHaveScreenshot(name, { fullPage: true });
     });
 }
