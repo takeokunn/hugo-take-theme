@@ -27,9 +27,7 @@
     padding: 0;
     list-style: none;
 }
-.toc__scroll {
-    /* Each level indents by 14px; the dot follows the link */
-}
+/* Each level indents by 14px; the dot follows the link */
 .toc__scroll ul ul {
     padding-left: 14px;
 }
@@ -61,25 +59,19 @@
 .toc__scroll a:hover {
     color: var(--color-text);
 }
-.toc__scroll a {
-    /* Keep the ring inside the scroll area so it is not clipped */
-}
+/* Keep the ring inside the scroll area so it is not clipped */
 .toc__scroll a:focus-visible {
     border-radius: var(--radius-inline);
     outline-offset: -2px;
 }
-.toc__scroll a {
-    /* Read: body color, pink dot */
-}
+/* Read: body color, pink dot */
 .toc__scroll a.is-read {
     color: var(--color-text);
 }
 .toc__scroll a.is-read::before {
     background: var(--color-accent);
 }
-.toc__scroll a {
-    /* Current: pink and bold */
-}
+/* Current: pink and bold */
 .toc__scroll a[aria-current],
 .toc__scroll a.is-current {
     color: var(--color-accent);

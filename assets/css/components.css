@@ -217,6 +217,11 @@
     font-size: 11px;
     font-weight: 400;
 }
+@media (max-width: 768px) {
+    .chip__count {
+        font-size: 12px;
+    }
+}
 
 .chip--l {
     padding: 7px 13px;
@@ -440,6 +445,12 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
+@media (max-width: 768px) {
+    .bar-chart__value,
+    .bar-chart__label {
+        font-size: 12px;
+    }
+}
 
 .bar-chart__bar {
     display: block;
@@ -544,9 +555,7 @@
     transform: translate(-2px, -2px);
     box-shadow: var(--shadow-offset-hover);
 }
-.post-card {
-    /* §5: with reduced motion only the shadow color changes */
-}
+/* §5: with reduced motion only the shadow color changes */
 @media (prefers-reduced-motion: reduce) {
     .post-card:hover,
     .post-card:focus-within {
@@ -638,6 +647,11 @@
     color: var(--color-text-secondary);
     font-size: 11.5px;
     line-height: 1.45;
+}
+@media (max-width: 768px) {
+    .author-card__label {
+        font-size: 12px;
+    }
 }
 
 .author-card__name {
@@ -776,6 +790,11 @@ html:not(.js) [data-copy-link] {
     font-family: var(--font-mono);
     font-size: 11px;
     font-weight: 500;
+}
+@media (max-width: 768px) {
+    .talks__badge {
+        font-size: 12px;
+    }
 }
 
 .talks__meta {

@@ -52,17 +52,13 @@ pre > code {
 .highlight > .chroma {
     margin: 0;
 }
-.highlight {
-    /* lineNos wraps the table in <div class="chroma"> instead of <pre> */
-}
+/* lineNos wraps the table in <div class="chroma"> instead of <pre> */
 .highlight > div.chroma {
     overflow-x: auto;
     border-radius: var(--radius-code);
     background: var(--color-code-block);
 }
-.highlight {
-    /* Language label, top right (code[data-lang] is emitted by Hugo) */
-}
+/* Language label, top right (code[data-lang] is emitted by Hugo) */
 .highlight code[data-lang]::before {
     content: attr(data-lang);
     position: absolute;
@@ -74,9 +70,12 @@ pre > code {
     line-height: 1;
     pointer-events: none;
 }
-.highlight {
-    /* lineNos = true (table mode) */
+@media (max-width: 768px) {
+    .highlight code[data-lang]::before {
+        font-size: 12px;
+    }
 }
+/* lineNos = true (table mode) */
 .highlight .lntable {
     width: auto;
     min-width: 100%;
@@ -113,16 +112,12 @@ pre > code {
     font-size: 13px;
     user-select: none;
 }
-.highlight {
-    /* lineNos = inline */
-}
+/* lineNos = inline */
 .highlight .ln {
     display: inline-block;
     margin-right: 12px;
 }
-.highlight {
-    /* Highlighted lines (hl_lines) */
-}
+/* Highlighted lines (hl_lines) */
 .highlight .hl {
     display: block;
     background: color-mix(in srgb, var(--color-selection) 60%, transparent);
