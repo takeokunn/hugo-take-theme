@@ -10,6 +10,7 @@ enableEmoji = true
 hasCJKLanguage = true
 ignoreErrors = ["additional-script-loading-error"]
 theme = "hugo-take-theme"
+enableRobotsTXT = true
 
 [related]
 includeNewer = true

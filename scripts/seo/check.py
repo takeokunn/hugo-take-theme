@@ -199,6 +199,16 @@ def main():
         if not noindex and url not in listed and rel.as_posix() != "404.html":
             errors.append(f"{rel.as_posix()}: indexable page missing from sitemap.xml")
 
+    robots = root / "robots.txt"
+    if not robots.exists():
+        errors.append("robots.txt is missing")
+    else:
+        lines = [l.split("#", 1)[0].strip() for l in robots.read_text(encoding="utf-8").splitlines()]
+        if f"Sitemap: {base}sitemap.xml" not in lines:
+            errors.append(f"robots.txt does not point at {base}sitemap.xml")
+        if any(re.fullmatch(r"Disallow:\s*/", l, re.I) for l in lines):
+            errors.append("robots.txt disallows the whole site")
+
     # Search engines treat indexable pages that share a title or description as duplicates.
     for field, index in (("title", 2), ("description", 3)):
         seen = {}

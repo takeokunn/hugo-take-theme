@@ -1,0 +1,7 @@
+{{- /* Rendered when the site sets enableRobotsTXT = true. Pages to keep out of
+     indexes carry a robots noindex meta instead (indexable.html): a Disallow
+     here would stop crawlers from seeing that meta. */ -}}
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}
