@@ -25,7 +25,7 @@ for (const url of pages(siteDir).sort()) {
             testInfo.config.updateSnapshots === 'none' && !existsSync(testInfo.snapshotPath(name)),
             'no baseline from the base revision'
         );
-        // External resources (web fonts, embeds) would make screenshots depend on the network.
+        // External resources (embeds) would make screenshots depend on the network.
         await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.abort());
         await page.goto(url, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);

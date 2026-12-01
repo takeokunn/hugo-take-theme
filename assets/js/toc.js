@@ -1,11 +1,9 @@
-// ---------------------------------------------------------------
-// Post: TOC current section and reading progress (§4.2, §5-3)
+// Post: TOC current section and reading progress
 // Every [data-toc] (sidebar panel and the <details> below 1100px; one of
 // them is not rendered) is updated together. The tracked headings are
 // the targets of the links in the TOC, so the TOC levels set by the site
 // (markup.tableOfContents) and the script cannot disagree. Links keep the
 // browser's default anchor jump.
-// ---------------------------------------------------------------
 export const setupToc = () => {
     const article = document.querySelector('[data-post]');
     const tocs = [...document.querySelectorAll('[data-toc]')];

@@ -8,7 +8,6 @@
     <header class="about__header">
         {{ partial "avatar.html" (dict "size" "240x240" "class" "about__avatar" "context" . "alt" "" "priority" true) }}
         <div>
-            <span class="pill about__badge">About</span>
             <h1 class="about__name">{{ site.Params.author.name | default .Title }}</h1>
             {{ with site.Params.author.role }}<p class="about__role">{{ . }}</p>{{ end }}
             {{ with $tags }}<div class="chip-list">{{ range first 4 . }}{{ partial "tag-chip.html" (dict "tag" .Page "size" "l") }}{{ end }}</div>{{ end }}

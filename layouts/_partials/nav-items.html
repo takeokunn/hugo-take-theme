@@ -6,7 +6,7 @@
        key      home | posts | tags | graph | about | other (drives the decoration color)
        count    post or tag count for Posts / Tags, else 0 (mobile menu)
      Home is not included (the brand links home); prepend it where needed.
-     Source: site.Menus.main when set, otherwise Posts / Tags / Graph / About (§3.1). */ -}}
+     Source: site.Menus.main when set, otherwise Posts / Tags / Graph / About. */ -}}
 {{- $page := . -}}
 {{- $section := index (site.MainSections | default (slice "posts")) 0 -}}
 {{- $postsPage := site.GetPage (printf "/%s" $section) -}}

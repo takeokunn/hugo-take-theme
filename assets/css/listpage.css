@@ -22,10 +22,6 @@
     letter-spacing: var(--tracking-display);
 }
 
-.list-page__title--purple {
-    color: var(--color-purple);
-}
-
 .list-page__subtitle {
     margin: 8px 0 0;
     color: var(--color-text-secondary);

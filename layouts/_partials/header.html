@@ -1,7 +1,7 @@
-{{/* Site header (§3.1) and mobile menu (§3.2).
+{{/* Site header and mobile menu.
      Disclosure pattern: .menu-toggle has aria-expanded / aria-controls="site-menu".
      Without JS (no html.js) the nav list stays visible and both toggle buttons are
-     hidden, so nothing is unreachable. main.js handles the theme toggle and the
+     hidden, so nothing is unreachable. theme.js handles the theme toggle and menu.js the
      overlay (Esc, focus trap, scroll lock, focus return). */}}
 {{- $items := partial "nav-items.html" . -}}
 {{- $themeLabel := i18n "themeToggle" (dict "Name" "{name}") -}}

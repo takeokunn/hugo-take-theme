@@ -1,5 +1,4 @@
-// ---------------------------------------------------------------
-// Post: copy the page URL (§5-4)
+// Post: copy the page URL
 // Each [data-copy-link] reports through the nearest [data-copy-status]
 // (an aria-live region) found by walking up from the button. The text
 // comes from data-copied-label / data-failed-label set by the template.
@@ -7,7 +6,6 @@
 // turns into a check or a warning icon for COPY_STATUS_MS.
 // Without the Clipboard API the buttons are hidden rather than left
 // inert.
-// ---------------------------------------------------------------
 const COPY_STATUS_MS = 2000;
 // Gap between clearing and rewriting the live region so that the same
 // message is announced again.

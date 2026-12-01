@@ -87,23 +87,10 @@
     border-radius: inherit;
     background: var(--tag-color);
 }
-.tag-card__share,
 .tag-card__latest-label {
     display: block;
-    color: var(--color-text-secondary);
-}
-.tag-card__share {
-    margin-top: 6px;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-}
-@media (max-width: 768px) {
-    .tag-card__share {
-        font-size: 12px;
-    }
-}
-.tag-card__latest-label {
     margin-top: 12px;
+    color: var(--color-text-secondary);
     font-size: 12px;
 }
 .tag-card__latest {

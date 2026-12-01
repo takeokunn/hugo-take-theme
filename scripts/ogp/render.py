@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""記事用 OGP 画像 (1200x630) を Pillow で描く。tcardgen と preview.py の置き換え。
+"""記事用 OGP 画像 (1200x630) を Pillow で描く。
 
-デザインの正本は Design キャンバス「takeokunn.blog OGP ブラッシュアップ」の Main.dc.html。
 カードの土台・λ シール・アバターの丸抜き・タグの色は build_assets.py と共有している。
 
   - 上段: カテゴリのチップ + 日付
@@ -56,7 +55,7 @@ TITLE_STEPS = [(76, 1.32, 2), (60, 1.42, 3), (50, 1.40, 3)]
 
 SECTION_COLORS = {"fleeting": "cyan", "permanent": "purple", "diary": "yellow", "literature": "green", "poem": "pink"}
 
-# 行頭に置かない / 行末に残さない文字 (preview.py と同じ)
+# 行頭に置かない / 行末に残さない文字
 NO_START = set("、。.,ぁぃぅぇぉっゃゅょァィゥェォッャュョ)}]>」』）｝】＞≫］・ー―-：；／/ゝ々！？!?…")
 NO_END = set("({[<「『（｛【＜≪［")
 

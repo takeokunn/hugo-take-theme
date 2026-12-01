@@ -27,13 +27,6 @@
     object-fit: cover;
 }
 
-.about__badge {
-    margin-bottom: 10px;
-    color: var(--color-text);
-    font-family: var(--font-display);
-    font-weight: 700;
-}
-
 .about__name {
     font-family: var(--font-display);
     font-size: var(--type-page-title-size);

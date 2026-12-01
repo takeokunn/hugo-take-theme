@@ -52,9 +52,6 @@ other = "最新: {{ .Date }} に更新"
 [featured]
 other = "おすすめ"
 
-[featuredNote]
-other = "まず読んでほしい 3 本"
-
 [latestPosts]
 other = "最新の記事"
 
@@ -133,6 +130,9 @@ other = "タグで絞り込む"
 [all]
 other = "すべて"
 
+[categoryCount]
+other = "{{ .Count }} 個のカテゴリ"
+
 [tagCount]
 other = "{{ .Count }} 個のタグ"
 
@@ -144,9 +144,6 @@ other = "新しい順"
 
 [sortName]
 other = "あいうえお順"
-
-[shareOfTotal]
-other = "全体の {{ .Count }}%"
 
 [latest]
 other = "最新"

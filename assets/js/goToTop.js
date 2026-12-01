@@ -1,10 +1,8 @@
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// ---------------------------------------------------------------
 // Back-to-top button
 // Visibility is driven by the `hidden` attribute so the button is
 // also removed from the accessibility tree while off-screen.
-// ---------------------------------------------------------------
 export const setupGoToTop = () => {
     const button = document.getElementById('totop');
     if (!button) return;

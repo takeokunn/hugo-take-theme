@@ -1,5 +1,5 @@
-/* Shared components (§3.4, §3.5). Markup lives in layouts/_partials/*.html;
-   .reinloom/handoffs/foundation.md documents each partial's arguments. */
+/* Shared components. Markup lives in layouts/_partials/*.html, whose header
+   comments list their arguments. */
 /* ---- Tag colors ------------------------------------------------------
    partials/tag-color.html returns --tag-N; markup adds .tagc-N so both the
    dot and the card hover shadow (--shadow-offset-hover) pick up the color. */
@@ -72,7 +72,7 @@
     transform: rotate(12deg);
 }
 
-/* ---- Buttons (§3.5) --------------------------------------------------- */
+/* ---- Buttons --------------------------------------------------- */
 .button {
     display: inline-flex;
     align-items: center;
@@ -259,7 +259,7 @@
     list-style: none;
 }
 
-/* Touch: extend each linked chip's hit area to at least 44×44 (§8) without
+/* Touch: extend each linked chip's hit area to at least 44×44 without
    changing how it looks. Small chips are 23px tall and large ones 33px, so rows of
    linked chips get enough row gap for the extended areas not to overlap. Chips
    are at least ~40px wide, so the 6px column gap already separates them. */
@@ -555,7 +555,7 @@
     transform: translate(-2px, -2px);
     box-shadow: var(--shadow-offset-hover);
 }
-/* §5: with reduced motion only the shadow color changes */
+/* With reduced motion only the shadow color changes */
 @media (prefers-reduced-motion: reduce) {
     .post-card:hover,
     .post-card:focus-within {
@@ -606,8 +606,8 @@
     line-height: var(--type-card-title-l-leading);
     font-feature-settings: "palt";
     letter-spacing: var(--tracking-display);
-    /* One column below 769px: the large card reads like the others */
 }
+/* One column below 769px: the large card reads like the others */
 @media (max-width: 768px) {
     .post-card--l .post-card__title {
         font-family: var(--font-display);
@@ -692,12 +692,12 @@
     list-style: none;
 }
 
-/* Copying needs JS (§5-4) */
+/* Copying needs JS */
 html:not(.js) [data-copy-link] {
     display: none;
 }
 
-/* One of the three icons shows at a time, chosen by data-copy-state from main.js. */
+/* One of the three icons shows at a time, chosen by data-copy-state from copyLink.js. */
 .share__copy-icon {
     display: inline-flex;
 }

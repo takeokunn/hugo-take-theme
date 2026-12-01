@@ -1,11 +1,11 @@
-{{- /* Tag chip (§3.4).
+{{- /* Tag chip.
      Args (dict):
        tag    taxonomy term page, or a tag name string
        count  optional number shown after the name
        size   "s" (default) | "l"
        active bool: filled style + aria-current="page"
        link   bool, default true. Pass false inside a card or row link: nested <a> is
-              not allowed (§8), so the chip renders as a <span>.
+              not allowed, so the chip renders as a <span>.
      Usage: {{ partial "tag-chip.html" (dict "tag" . "count" .Count "size" "l") }} */ -}}
 {{- $tag := .tag -}}
 {{- $name := "" -}}

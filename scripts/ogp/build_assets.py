@@ -7,8 +7,6 @@
   pip install pillow
   python3 scripts/ogp/build_assets.py --fonts fonts/ogp --avatar assets/icons/avatar.png \
       --site-config hugo.toml --name Author --topics Hugo Emacs Nix Design --out assets/ogp
-
-デザインの正本は Design キャンバスの OGP-Site。座標はそこから写している。
 """
 import argparse
 import os
@@ -22,7 +20,7 @@ C = dict(
     bg="#282a36", surface="#343746", line="#44475a", fg="#f8f8f2", muted="#c3c6d4",
     pink="#ff79c6", purple="#bd93f9", cyan="#8be9fd", green="#50fa7b", orange="#ffb86c", yellow="#f1fa8c",
 )
-# layouts/partials/tag-color.html と同じ順番 (--tag-1 … --tag-6)。
+# layouts/_partials/tag-color.html と同じ順番 (--tag-1 … --tag-6)。
 TAG_ORDER = ["pink", "cyan", "purple", "green", "orange", "yellow"]
 
 CARD = (56, 56, W - 68, H - 68)  # x0, y0, x1, y1

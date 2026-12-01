@@ -18,7 +18,6 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
-/* Accessibility: honor OS-level reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -66,13 +65,13 @@ body {
     -webkit-font-smoothing: antialiased;
     font-kerning: normal;
     text-rendering: optimizeLegibility;
-    /* Japanese line breaking (§2.3) */
+    /* Japanese line breaking */
     line-break: strict;
     overflow-wrap: anywhere;
     text-wrap: pretty;
 }
 
-/* Display face: headings and every element tagged .font-display (§2.3) */
+/* Display face: headings and every element tagged .font-display */
 h1,
 h2,
 h3,
@@ -97,7 +96,7 @@ h6 {
     scroll-margin-top: calc(var(--header-h) + var(--space-4));
 }
 
-/* Dates and counts: monospaced tabular figures (§2.3) */
+/* Dates and counts: monospaced tabular figures */
 .num {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
@@ -108,7 +107,7 @@ b {
     font-weight: 700;
 }
 
-/* em is not italicised in Japanese text (§2.3) */
+/* em is not italicised in Japanese text */
 em {
     font-style: normal;
     font-weight: 500;
@@ -199,13 +198,12 @@ kbd {
     color: var(--color-text);
 }
 
-/* Accessibility: consistent keyboard focus indicator (§8) */
 :focus-visible {
     outline: var(--focus-ring);
     outline-offset: var(--focus-offset);
 }
 
-/* Accessibility: visually hidden but available to screen readers */
+/* Hidden on screen, read by screen readers */
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -218,7 +216,7 @@ kbd {
     border: 0;
 }
 
-/* Accessibility: skip link - first focusable element, visible on focus */
+/* Skip link: the first focusable element, shown on focus */
 .skip-link {
     position: absolute;
     top: -100px;

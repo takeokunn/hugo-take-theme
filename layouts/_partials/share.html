@@ -1,7 +1,7 @@
-{{- /* Share buttons (§3.4): X intent / copy link. 44×44, radius 12.
+{{- /* Share buttons: X intent / copy link. 44×44, radius 12.
      Argument: the page.
      The copy button carries data-copy-link and the status region data-copy-status;
-     the click handler belongs to the post page JS (§5-4). Without JS the copy button
+     the click handler is in copyLink.js. Without JS the copy button
      is hidden by CSS (html:not(.js)). */ -}}
 {{- $url := .Permalink -}}
 <ul class="share" aria-label="{{ i18n "share" }}">

@@ -1,4 +1,4 @@
-/* Post page (§4.2): header, key points, article body (.prose), closing bar,
+/* Post page: header, key points, article body (.prose), closing bar,
    previous / next, related posts and the sidebar. The table of contents lives in
    tableOfContent.css, code blocks in code.css, shared parts in components.css.
    Markup: layouts/page.html. Canvas: Post*, Content*. */
@@ -100,8 +100,8 @@
 
 .post-header__tags {
     margin-bottom: 14px;
-    /* The canvas uses the small chip on mobile */
 }
+/* Phones get the small chip size */
 @media (max-width: 768px) {
     .post-header__tags .chip--l {
         padding: 3px 9px;
@@ -176,7 +176,7 @@
     font-size: var(--type-prose-size);
     font-weight: var(--type-prose-weight);
     line-height: var(--type-prose-leading);
-    /* Japanese line breaking and hanging punctuation rules (§2.3) are inherited from body. */
+    /* Japanese line breaking and hanging punctuation rules are inherited from body. */
 }
 .prose h1,
 .prose h2,
@@ -186,8 +186,8 @@
 .prose h6 {
     margin: 32px 0 10px;
     color: var(--color-text);
-    /* Anchor link emitted by a render-heading hook: shown on hover / focus */
 }
+/* Anchor link emitted by a render-heading hook: shown on hover / focus */
 .prose h1 .anchor-head,
 .prose h2 .anchor-head,
 .prose h3 .anchor-head,
@@ -228,8 +228,8 @@
     line-height: var(--type-h2-leading);
     font-feature-settings: "palt";
     letter-spacing: var(--tracking-display);
-    /* Pink "#" before the text; hangs so wrapped lines stay aligned */
 }
+/* Pink "#" before the text; hangs so wrapped lines stay aligned */
 .prose h2::before {
     content: "#";
     content: "#"/"";
@@ -262,7 +262,7 @@
 .prose p {
     margin: 18px 0;
 }
-/* Links: always underlined, thicker on hover (§4.2) */
+/* Links: always underlined, thicker on hover */
 .prose a {
     color: var(--color-link);
     text-decoration: underline;
@@ -363,8 +363,8 @@
 .prose table {
     margin: var(--space-6) 0;
     font-size: 14.5px;
-    /* Wide tables scroll instead of widening the page */
 }
+/* Wide tables scroll instead of widening the page */
 @media (max-width: 768px) {
     .prose table {
         display: block;
@@ -410,7 +410,7 @@
 .prose iframe {
     max-width: 100%;
 }
-/* youtube shortcode: miscellaneous.css sets the 16:9 box, this fits it to the sheet */
+/* youtube shortcode: miscellaneous.css sets the 16:9 box, this adds the article spacing */
 .prose .youtube-container {
     margin: var(--space-6) 0;
     border-radius: 10px;
@@ -582,8 +582,8 @@
     gap: var(--space-5);
     min-width: 0;
     padding-top: 52px;
-    /* Below 1100px only the author card stays, under the closing bar */
 }
+/* Below 1100px only the author card stays, under the closing bar */
 @media (max-width: 1099px) {
     .post-sidebar {
         margin-top: var(--space-5);
