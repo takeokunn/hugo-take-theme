@@ -70,6 +70,22 @@
                 python3 -I ${./scripts/seo/check.py} ${self.packages.${system}.example-site} https://example.com/
                 touch $out
               '';
+
+          # Internal links and fragments of the rendered exampleSite. /graph/ is excluded:
+          # the blog serves it from org-roam-ui outside Hugo, so the exampleSite has no such page.
+          links =
+            pkgs.runCommand "hugo-take-theme-link-check"
+              {
+                nativeBuildInputs = [ pkgs.lychee ];
+                # lychee builds its HTTP client even with --offline and aborts without CA roots
+                SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
+              }
+              ''
+                site=${self.packages.${system}.example-site}
+                lychee --offline --no-progress --include-fragments --index-files index.html \
+                  --root-dir "$site" --exclude '/graph/?$' "$site/**/*.html"
+                touch $out
+              '';
         };
       }
     );

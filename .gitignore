@@ -9,3 +9,6 @@ result
 result-*
 .playwright-mcp/
 fonts/
+test-results/
+playwright-report/
+.lighthouseci/

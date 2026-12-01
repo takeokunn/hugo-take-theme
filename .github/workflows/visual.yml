@@ -1,0 +1,66 @@
+name: Visual regression
+
+# Renders the exampleSite at the pull request's base and head and compares screenshots.
+# Baselines come from the base on every run, so none are committed. Add the
+# visual-change label when the pull request changes the appearance on purpose.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup nix
+        uses: cachix/install-nix-action@v32
+      - name: Render base and head
+        run: |
+          nix build ".#example-site" --out-link head-site
+          nix build "git+file://$PWD?rev=$BASE_SHA#example-site" --out-link base-site
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install npm
+        run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Record base screenshots
+        run: npx playwright test --update-snapshots=all --reporter=line
+        env:
+          SITE_DIR: base-site
+          SNAPSHOT_DIR: ${{ runner.temp }}/snapshots
+      - name: Compare head screenshots
+        id: compare
+        continue-on-error: ${{ contains(github.event.pull_request.labels.*.name, 'visual-change') }}
+        run: npx playwright test --update-snapshots=none
+        env:
+          SITE_DIR: head-site
+          SNAPSHOT_DIR: ${{ runner.temp }}/snapshots
+      - name: Note an accepted visual change
+        if: steps.compare.outcome == 'failure'
+        run: echo "::notice::Screenshots differ from the base; accepted by the visual-change label. See the visual-diff artifact."
+      - name: Upload diffs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-diff
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore

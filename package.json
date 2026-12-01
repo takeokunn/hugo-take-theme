@@ -8,10 +8,14 @@
     "lint:fix": "run-s lint:stylelint:fix",
     "lint:stylelint": "stylelint 'assets/sass/**/*.scss'",
     "lint:stylelint:fix": "stylelint --fix 'assets/sass/**/*.scss'",
-    "lint:secretlint": "secretlint '**/*'"
+    "lint:secretlint": "secretlint '**/*'",
+    "lint:html": "html-validate 'result/**/*.html'",
+    "test:visual": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
+    "html-validate": "^11.24.0",
     "npm-run-all2": "^9.0.4",
     "postcss-scss": "^4.0.9",
     "prettier": "^3.10.1",
@@ -20,5 +24,6 @@
     "stylelint": "^18.1.0",
     "stylelint-prettier": "^5.1.0",
     "stylelint-scss": "^7.5.0"
-  }
+  },
+  "type": "module"
 }

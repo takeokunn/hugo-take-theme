@@ -4,6 +4,9 @@ other = "本文へスキップ"
 [mainNavigation]
 other = "メインナビゲーション"
 
+[siteMenu]
+other = "サイトメニュー"
+
 [openMenu]
 other = "メニューを開く"
 

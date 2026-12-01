@@ -4,6 +4,9 @@ other = "Skip to main content"
 [mainNavigation]
 other = "Main navigation"
 
+[siteMenu]
+other = "Site menu"
+
 [openMenu]
 other = "Open menu"
 

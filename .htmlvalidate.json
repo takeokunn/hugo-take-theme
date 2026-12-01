@@ -1,0 +1,6 @@
+{
+  "extends": ["html-validate:standard", "html-validate:a11y"],
+  "rules": {
+    "prefer-native-element": ["error", { "exclude": ["progressbar"] }]
+  }
+}
