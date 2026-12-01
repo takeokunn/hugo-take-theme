@@ -1,0 +1,6 @@
+/* Chromium rasterizes a dotted text decoration differently from one capture to the
+   next (about 20 pixels under the same <abbr> of an unchanged page), so screenshots
+   draw the browser's default abbr underline solid. The theme does not style abbr. */
+abbr[title] {
+    text-decoration-style: solid;
+}

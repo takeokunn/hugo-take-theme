@@ -18,7 +18,13 @@ export default defineConfig({
         // Long full-page screenshots need more than the default 5s to come out
         // stable twice in a row on CI runners.
         timeout: 20_000,
-        toHaveScreenshot: { animations: 'disabled', caret: 'hide', maxDiffPixels: 0, threshold: 0.05 },
+        toHaveScreenshot: {
+            animations: 'disabled',
+            caret: 'hide',
+            maxDiffPixels: 0,
+            threshold: 0.05,
+            stylePath: 'tests/visual/screenshot.css',
+        },
     },
     projects: [
         { name: 'desktop-light', use: { ...devices['Desktop Chrome'], colorScheme: 'light' } },
