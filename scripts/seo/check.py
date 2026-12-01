@@ -19,6 +19,12 @@ SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 REQUIRED = {
     "BlogPosting": ["headline", "datePublished", "dateModified", "author", "image", "mainEntityOfPage", "publisher"],
     "VideoObject": ["name", "thumbnailUrl", "uploadDate"],
+    "WebSite": ["name", "url"],
+    "Person": ["name"],
+    "ProfilePage": ["mainEntity"],
+    "CollectionPage": ["name", "url"],
+    "BreadcrumbList": ["itemListElement"],
+    "ListItem": ["position", "name", "item"],
 }
 
 URL_KEYS = {"@id", "url"}
@@ -142,6 +148,8 @@ def check_page(rel, html, base, errors):
                 err(f"JSON-LD {path}.{key} is double-encoded: {value[:60]}")
             if key in URL_KEYS and isinstance(value, str) and not re.match(r"https?://", value):
                 err(f"JSON-LD {path}.{key} is not an absolute URL: {value[:60]}")
+            if key.startswith("date") and isinstance(value, str) and value.startswith("0001-"):
+                err(f"JSON-LD {path}.{key} is Hugo's zero date: {value}")
         for obj in types_of(data):
             t = obj["@type"]
             types.add(t)
@@ -154,7 +162,8 @@ def check_page(rel, html, base, errors):
     if is_article != ("BlogPosting" in types):
         err(f"og:type {og_type} disagrees with JSON-LD types {sorted(types)}")
 
-    return noindex
+    descriptions = p.meta("name", "description")
+    return noindex, p.title, descriptions[0] if descriptions else None
 
 
 def main():
@@ -170,7 +179,7 @@ def main():
         if re.search(r'<meta http-equiv="?refresh', html, re.I):
             continue  # Hugo alias redirect
         rel = path.relative_to(root)
-        pages[page_url(base, rel)] = (rel, check_page(rel, html, base, errors))
+        pages[page_url(base, rel)] = (rel, *check_page(rel, html, base, errors))
     if not pages:
         errors.append(f"{root}: no HTML pages found")
 
@@ -186,9 +195,19 @@ def main():
         elif pages[loc][1]:
             errors.append(f"sitemap.xml: {loc} is noindex but listed")
     listed = set(locs)
-    for url, (rel, noindex) in pages.items():
+    for url, (rel, noindex, _, _) in pages.items():
         if not noindex and url not in listed and rel.as_posix() != "404.html":
             errors.append(f"{rel.as_posix()}: indexable page missing from sitemap.xml")
+
+    # Search engines treat indexable pages that share a title or description as duplicates.
+    for field, index in (("title", 2), ("description", 3)):
+        seen = {}
+        for url, entry in pages.items():
+            if not entry[1] and entry[index]:
+                seen.setdefault(entry[index], []).append(url)
+        for value, urls in seen.items():
+            if len(urls) > 1:
+                errors.append(f"duplicate {field} {value[:60]!r} on {', '.join(urls)}")
 
     for e in errors:
         print(e)

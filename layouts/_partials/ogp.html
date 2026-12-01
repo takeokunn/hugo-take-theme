@@ -1,6 +1,5 @@
 {{- $imageURL := partial "ogp-image-url.html" . }}
 {{- $custom := or .Params.images .Params.image }}
-<meta itemprop="image" content="{{ $imageURL }}">
 <meta property="og:image" content="{{ $imageURL }}">
 {{- if not $custom }}
 {{- /* 生成画像 (static/ogp/*.png) と assets/ogp/site.png はどちらも 1200x630 */}}

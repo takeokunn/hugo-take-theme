@@ -1,0 +1,24 @@
+{{- /* Meta description of a page. Front matter description wins; otherwise each kind
+     gets its own text so list pages do not all repeat the site description:
+       post / other page  summary, 160 characters
+       section            "<Title>: N posts on <site>"
+       taxonomy           "N tags on <site>"
+       term               "N posts tagged #<tag> on <site>"
+       home and fallback  params.description, else params.author.bio
+     Usage: {{ $description := partial "description.html" . }} */ -}}
+{{- $site := or site.Params.description (index (site.Params.author | default dict) "bio") "" -}}
+{{- $description := .Description -}}
+{{- if not $description -}}
+  {{- if eq .Kind "page" -}}
+    {{- $description = .Summary | plainify | htmlUnescape | truncate 160 -}}
+  {{- else if eq .Kind "section" -}}
+    {{- $description = i18n "sectionDescription" (dict "Title" .Title "Site" site.Title "Count" (len .RegularPages)) -}}
+  {{- else if eq .Kind "taxonomy" -}}
+    {{- $description = i18n "taxonomyDescription" (dict "Site" site.Title "Count" (len .Data.Terms)) -}}
+  {{- else if eq .Kind "term" -}}
+    {{- $description = i18n "termDescription" (dict "Tag" (partial "tag-name.html" .) "Site" site.Title "Count" (len .Pages)) -}}
+  {{- else if eq .Kind "404" -}}
+    {{- $description = i18n "notFoundMessage" -}}
+  {{- end -}}
+{{- end -}}
+{{- return (or $description $site) -}}

@@ -30,11 +30,10 @@
 {{- $title := .Site.Title }}
 {{- if not .IsHome }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end }}
 
-<title itemprop="name">{{ $title }}</title>
+<title>{{ $title }}</title>
 
 <meta property="og:title" content="{{ $title }}">
 <meta name="twitter:title" content="{{ $title }}">
-<meta itemprop="name" content="{{ $title }}">
 <meta name="application-name" content="{{ .Site.Title }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -47,14 +46,9 @@
 <meta name="robots" content="noindex, follow">
 {{ end }}
 
-{{- /* Non-post pages: params.description, else params.author.bio (the site introduction in the redesign). */}}
-{{ $description := or .Site.Params.description (index (.Site.Params.author | default dict) "bio") "" }}
-{{ if $isPost }}
-    {{ $description = or .Description (.Summary | plainify | htmlUnescape | truncate 160) }}
-{{ end }}
+{{ $description := partial "description.html" . }}
 
 <meta name="description" content="{{ $description }}">
-<meta itemprop="description" content="{{ $description }}">
 <meta property="og:description" content="{{ $description }}">
 <meta name="twitter:description" content="{{ $description }}">
 
@@ -63,7 +57,6 @@
 {{ $ogLocale := index $parts 0 }}
 {{ if gt (len $parts) 1 }}{{ $ogLocale = printf "%s_%s" (index $parts 0) (upper (index $parts 1)) }}{{ end }}
 <meta property="og:locale" content="{{ $ogLocale }}">
-<meta name="language" content="{{ . }}">
 {{ end }}
 {{ range .AllTranslations }}
     <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" title="{{ .Language.Label }}">

@@ -240,3 +240,12 @@ other = "{{ .Count }} tagged posts in total"
 [termPostCount]
 one = "{{ .Count }} post"
 other = "{{ .Count }} posts"
+
+[sectionDescription]
+other = "{{ .Title }}: {{ .Count }} posts on {{ .Site }}"
+
+[taxonomyDescription]
+other = "{{ .Count }} tags on {{ .Site }}, with the number of posts and the latest post for each."
+
+[termDescription]
+other = "{{ .Count }} posts tagged #{{ .Tag }} on {{ .Site }}, newest first."
