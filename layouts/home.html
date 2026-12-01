@@ -6,18 +6,16 @@
 {{ $empty := and (not $featured) (not $talks) }}
 {{ $author := site.Params.author | default dict }}
 {{ $name := $author.name | default site.Title }}
-{{ $about := partial "about-page.html" . }}
 {{ $dateFormat := site.Params.DateForm | default "2006.01.02" }}
 <div class="container home">
     <main id="main-content" tabindex="-1">
         <section class="home-hero">
             <div class="home-hero__intro">
-                {{ with first 1 $posts }}{{ range . }}<p class="home-hero__latest"><span class="dot dot--green" aria-hidden="true"></span>{{ i18n "latestUpdate" (dict "Date" (.Date.Format $dateFormat)) }}</p>{{ end }}{{ end }}
+                {{ with first 1 $posts }}{{ range . }}<p class="home-hero__latest">{{ i18n "latestUpdate" (dict "Date" (.Date.Format $dateFormat)) }}</p>{{ end }}{{ end }}
                 <h1 class="home-hero__title">{{ with site.Params.home.greeting }}{{ . }}{{ else }}{{ i18n "greetingBeforeName" }}<span>{{ $name }}</span>{{ i18n "greetingAfterName" }}{{ with $author.topics }}<br>{{ i18n "greetingTopics" (dict "Topics" (delimit . "・")) }}{{ end }}{{ end }}</h1>
                 {{ with $author.bio }}<p class="home-hero__bio">{{ . }}</p>{{ end }}
                 <div class="home-hero__actions">
                     <a class="button button--primary" href="{{ "posts/" | relURL }}">{{ i18n "readMore" }}</a>
-                    {{ with $about }}<a class="button" href="{{ .RelPermalink }}">About</a>{{ end }}
                 </div>
             </div>
             <div class="panel home-profile">
@@ -25,14 +23,11 @@
                     {{ partial "avatar.html" (dict "size" "112x112" "class" "home-profile__avatar" "context" . "priority" true "alt" "") }}
                     <div><strong>{{ $name }}</strong>{{ with $author.role }}<div class="home-profile__role">{{ . }}</div>{{ end }}</div>
                 </div>
-                <div class="stats">
-                    {{ partial "site-stats.html" (dict "posts" $posts "talks" $talks) }}
-                </div>
                 {{ partial "social-links.html" (dict "class" "home-profile__social" "variant" "icon-button--bg") }}
             </div>
         </section>
         {{ with $featured }}<section class="home-featured">
-            {{ partial "section-head.html" (dict "title" (i18n "featured") "note" (i18n "featuredNote")) }}
+            {{ partial "section-head.html" (dict "title" (i18n "featured")) }}
             <div class="home-featured__grid">{{ range $i, $page := . }}{{ partial "post-card.html" (dict "page" $page "size" (cond (eq $i 0) "l" "")) }}{{ end }}</div>
         </section>{{ end }}
         <div class="home-content">
@@ -48,17 +43,18 @@
                     {{- $homeTagLimit := 20 }}
                     <div class="home-tags chip-list">{{ range partial "top-tags.html" $homeTagLimit }}{{ partial "tag-chip.html" (dict "tag" .Page "count" .Count "size" "l") }}{{ end }}</div>
                 </section>
-                <section class="panel">
+                {{ $groups := $posts.GroupByDate "2006-01" }}{{ $bars := slice }}{{ $yearTotal := 0 }}
+                {{ $month := time.AsTime (printf "%s-01" (now.Format "2006-01")) }}
+                {{ range seq 11 -1 0 }}
+                    {{ $date := $month.AddDate 0 (mul . -1) 0 }}{{ $key := $date.Format "2006-01" }}{{ $count := 0 }}
+                    {{ range $groups }}{{ if eq .Key $key }}{{ $count = len .Pages }}{{ end }}{{ end }}
+                    {{ $bars = $bars | append (dict "label" ($date.Format "1") "value" $count) }}{{ $yearTotal = add $yearTotal $count }}
+                {{ end }}
+                {{- /* A chart of twelve empty months says nothing, so it is left out. */}}
+                {{ if $yearTotal }}<section class="panel">
                     {{ partial "section-head.html" (dict "title" (i18n "postsPerMonth") "note" (i18n "last12Months")) }}
-                    {{ $groups := $posts.GroupByDate "2006-01" }}{{ $bars := slice }}
-                    {{ $month := time.AsTime (printf "%s-01" (now.Format "2006-01")) }}
-                    {{ range seq 11 -1 0 }}
-                        {{ $date := $month.AddDate 0 (mul . -1) 0 }}{{ $key := $date.Format "2006-01" }}{{ $count := 0 }}
-                        {{ range $groups }}{{ if eq .Key $key }}{{ $count = len .Pages }}{{ end }}{{ end }}
-                        {{ $bars = $bars | append (dict "label" ($date.Format "1") "value" $count) }}
-                    {{ end }}
                     {{ partial "bar-chart.html" (dict "items" $bars "label" (i18n "last12Months")) }}
-                </section>
+                </section>{{ end }}
             </aside>
         </div>
     </main>

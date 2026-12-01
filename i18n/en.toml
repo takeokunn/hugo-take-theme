@@ -52,9 +52,6 @@ other = "Updated {{ .Date }}"
 [featured]
 other = "Featured"
 
-[featuredNote]
-other = "Start here"
-
 [latestPosts]
 other = "Latest posts"
 
@@ -133,6 +130,9 @@ other = "Filter by tag"
 [all]
 other = "All"
 
+[categoryCount]
+other = "{{ .Count }} categories"
+
 [tagCount]
 other = "{{ .Count }} tags"
 
@@ -144,9 +144,6 @@ other = "Newest"
 
 [sortName]
 other = "A–Z"
-
-[shareOfTotal]
-other = "{{ .Count }}% of posts"
 
 [latest]
 other = "Latest"
