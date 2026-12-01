@@ -237,3 +237,12 @@ other = "のべ {{ .Count }} 件"
 
 [termPostCount]
 other = "{{ .Count }} 件の記事"
+
+[sectionDescription]
+other = "{{ .Site }} の {{ .Title }} 一覧 (全 {{ .Count }} 件)"
+
+[taxonomyDescription]
+other = "{{ .Site }} のタグ一覧 ({{ .Count }} 個)。タグごとの記事数と最新記事を載せています。"
+
+[termDescription]
+other = "{{ .Site }} で #{{ .Tag }} が付いた記事 {{ .Count }} 件を新しい順に並べています。"

@@ -15,6 +15,9 @@ export default defineConfig({
         baseURL: `http://127.0.0.1:${port}`,
     },
     expect: {
+        // Long full-page screenshots need more than the default 5s to come out
+        // stable twice in a row on CI runners.
+        timeout: 20_000,
         toHaveScreenshot: { animations: 'disabled', caret: 'hide', maxDiffPixels: 0, threshold: 0.05 },
     },
     projects: [

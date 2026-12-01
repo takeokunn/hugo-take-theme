@@ -1,0 +1,91 @@
+{{- /* schema.org data of the page as one JSON-LD @graph.
+       home        WebSite + Person (sameAs from params.social)
+       post        BlogPosting + BreadcrumbList
+       about page  ProfilePage (mainEntity Person) + BreadcrumbList
+       list pages  CollectionPage + BreadcrumbList
+       other pages WebPage + BreadcrumbList
+     The 404 page gets nothing. Nodes refer to the site and the author by @id so
+     every page names the same entities.
+     The data is built first and serialized once: writing {{ x | jsonify }} inside
+     <script> makes html/template escape the JSON string again ("\"title\""). */ -}}
+{{- if ne .Kind "404" -}}
+{{- $home := site.Home.Permalink -}}
+{{- $lang := or site.Language.Locale site.Language.Lang -}}
+{{- $author := site.Params.author | default dict -}}
+{{- $about := partial "about-page.html" . -}}
+{{- $isPost := partial "is-post.html" . -}}
+{{- $description := partial "description.html" . -}}
+
+{{- $personRef := dict "@type" "Person" "@id" (printf "%s#person" $home) "name" (or $author.name site.Title) "url" $home -}}
+{{- with $about }}{{ $personRef = merge $personRef (dict "url" .Permalink) }}{{ end -}}
+{{- $websiteRef := dict "@id" (printf "%s#website" $home) -}}
+
+{{- $person := $personRef -}}
+{{- with $author.bio }}{{ $person = merge $person (dict "description" .) }}{{ end -}}
+{{- $sameAs := slice -}}
+{{- range $key, $url := site.Params.social | default dict -}}
+  {{- if and (ne $key "rss") (hasPrefix $url "http") }}{{ $sameAs = $sameAs | append $url }}{{ end -}}
+{{- end -}}
+{{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
+{{- with resources.Get "icons/avatar.png" -}}
+  {{- $avatar := .Fill "400x400 webp" -}}
+  {{- $person = merge $person (dict "image" (dict "@type" "ImageObject" "url" $avatar.Permalink "width" $avatar.Width "height" $avatar.Height)) -}}
+{{- end -}}
+
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+  {{- $website := dict "@type" "WebSite" "@id" (index $websiteRef "@id") "url" $home "name" site.Title "inLanguage" $lang "publisher" (dict "@id" (index $personRef "@id")) -}}
+  {{- with $description }}{{ $website = merge $website (dict "description" .) }}{{ end -}}
+  {{- $graph = $graph | append $website $person -}}
+{{- else -}}
+  {{- $crumbs := slice -}}
+  {{- range $i, $p := .Ancestors.Reverse | append . -}}
+    {{- $name := $p.LinkTitle -}}
+    {{- if $p.IsHome }}{{ $name = site.Title }}{{ else if eq $p.Kind "term" }}{{ $name = printf "#%s" (partial "tag-name.html" $p) }}{{ end -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add $i 1) "name" $name "item" $p.Permalink) -}}
+  {{- end -}}
+  {{- $breadcrumb := dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" .Permalink) "itemListElement" $crumbs -}}
+
+  {{- $node := dict
+      "@id" .Permalink
+      "url" .Permalink
+      "name" (cond (eq .Kind "term") (printf "#%s" (partial "tag-name.html" .)) .Title)
+      "inLanguage" $lang
+      "isPartOf" $websiteRef
+      "breadcrumb" (dict "@id" (index $breadcrumb "@id"))
+  -}}
+  {{- with $description }}{{ $node = merge $node (dict "description" .) }}{{ end -}}
+
+  {{- if $isPost -}}
+    {{- $image := dict "@type" "ImageObject" "url" (partial "ogp-image-url.html" .) -}}
+    {{- if not (or .Params.images .Params.image) -}}
+      {{- /* Generated post images and assets/ogp/site.png are 1200x630 (ogp.html) */ -}}
+      {{- $image = merge $image (dict "width" 1200 "height" 630) -}}
+    {{- end -}}
+    {{- $keywords := slice -}}
+    {{- range .GetTerms "tags" }}{{ $keywords = $keywords | append (partial "tag-name.html" .) }}{{ end -}}
+    {{- $node = merge $node (dict
+        "@type" "BlogPosting"
+        "@id" (printf "%s#article" .Permalink)
+        "headline" .Title
+        "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+        "author" $personRef
+        "publisher" $personRef
+        "image" $image
+        "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+        "wordCount" .WordCount
+    ) -}}
+    {{- with $keywords }}{{ $node = merge $node (dict "keywords" (delimit . ", ")) }}{{ end -}}
+  {{- else if and $about (eq .RelPermalink $about.RelPermalink) -}}
+    {{- $node = merge $node (dict "@type" "ProfilePage" "mainEntity" $person) -}}
+    {{- if not .Lastmod.IsZero }}{{ $node = merge $node (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) }}{{ end -}}
+  {{- else if .IsNode -}}
+    {{- $node = merge $node (dict "@type" "CollectionPage") -}}
+  {{- else -}}
+    {{- $node = merge $node (dict "@type" "WebPage") -}}
+  {{- end -}}
+  {{- $graph = $graph | append $node $breadcrumb -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- end -}}
