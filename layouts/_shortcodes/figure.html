@@ -1,0 +1,20 @@
+{{- /* Replaces Hugo's figure shortcode with the same parameters and markup, so its
+     image is sized, lazy-loaded and converted like a Markdown image (image.html).
+     ox-hugo exports every Org image that stands in its own paragraph as this
+     shortcode. Unlike Hugo's, an image with neither alt nor caption gets alt="",
+     as Markdown images do. */ -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $alt := .Get "alt" | default ($caption | markdownify | plainify) -}}
+{{- $lazy := gt .Ordinal 0 -}}
+{{- with .Get "loading" }}{{ $lazy = eq . "lazy" }}{{ end -}}
+{{- $img := partial "image.html" (dict "page" .Page "destination" (.Get "src") "alt" $alt "lazy" $lazy "width" (.Get "width") "height" (.Get "height")) -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- with .Get "link" }}<a href="{{ . }}"{{ with $.Get "target" }} target="{{ . }}"{{ end }}{{ with $.Get "rel" }} rel="{{ . }}"{{ end }}>{{ $img }}</a>{{ else }}{{ $img }}{{ end }}
+  {{- if or (.Get "title") $caption (.Get "attr") }}<figcaption>
+    {{- with .Get "title" }}<h4>{{ . }}</h4>{{ end }}
+    {{- if or $caption (.Get "attr") }}<p>
+      {{- $caption | markdownify }}
+      {{- with .Get "attr" }}{{ with $.Get "attrlink" }}<a href="{{ . }}">{{ end }}{{ . | markdownify }}{{ if $.Get "attrlink" }}</a>{{ end }}{{ end -}}
+    </p>{{ end -}}
+  </figcaption>{{ end -}}
+</figure>
