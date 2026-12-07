@@ -19,7 +19,7 @@
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "html-validate": "^11.25.0",
     "npm-run-all2": "^9.1.0",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "secretlint": "^14.1.0",
     "stylelint": "^18.1.0",
     "stylelint-prettier": "^5.1.0"
