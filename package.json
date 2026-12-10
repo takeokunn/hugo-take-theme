@@ -17,7 +17,7 @@
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
-    "html-validate": "^11.26.0",
+    "html-validate": "^11.27.0",
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.2",
     "secretlint": "^14.1.0",
