@@ -584,6 +584,12 @@
 .post-card--l .post-card__glyph {
     font-size: 44px;
 }
+.post-card__glyph--title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
 .post-card__badge {
     position: absolute;
     top: 12px;

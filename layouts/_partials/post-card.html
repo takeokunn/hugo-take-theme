@@ -30,7 +30,7 @@
               {{- end -}}
               <img src="{{ $src }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ if $.featured }}(max-width: 768px) 78vw, 33vw{{ else if $.latest }}(max-width: 768px) 96px, (max-width: 1100px) 33vw, 25vw{{ else }}(max-width: 768px) 100vw, 33vw{{ end }}"{{ end }}{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }} alt=""{{ if not $.eager }} loading="lazy"{{ end }} decoding="async">
             {{- else -}}
-              <span class="post-card__glyph" aria-hidden="true">{{ with $tag }}#{{ . }}{{ else }}{{ $category }}{{ end }}</span>
+              <span class="post-card__glyph{{ if and (not $tag) $category }} post-card__glyph--title{{ end }}" aria-hidden="true">{{ with $tag }}#{{ . }}{{ else }}{{ with $category }}{{ $p.LinkTitle }}{{ end }}{{ end }}</span>
             {{- end -}}
             {{- if and $category (or $image $tag) }}<span class="post-card__badge">{{ $category }}</span>{{ end -}}
         </span>
