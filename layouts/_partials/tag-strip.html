@@ -5,7 +5,7 @@
     {{- if not (in $categories (lower (partial "tag-name.html" .Page))) }}{{ $tags = $tags | append . }}{{ end -}}
   {{- end -}}
 {{- end -}}
-{{- with site.Taxonomies.tags -}}
+{{- with $tags -}}
 <nav class="tag-strip" aria-label="{{ i18n "filterByTag" }}">
     <a href="{{ "posts/" | relURL }}"{{ if $.isPosts }} aria-current="page"{{ end }}><span class="tag-strip__mark" aria-hidden="true">#</span>{{ i18n "all" }}</a>
     {{- range first 10 $tags }}{{ $name := partial "tag-name.html" .Page }}
