@@ -1,0 +1,8 @@
+{{- $u := urls.Parse .destination -}}
+{{- $resource := false -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- $resource = .page.Resources.Get $path -}}
+  {{- if not $resource }}{{ $resource = resources.Get (strings.TrimPrefix "/" $path) }}{{ end -}}
+{{- end -}}
+{{- return $resource -}}

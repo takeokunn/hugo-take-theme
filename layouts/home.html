@@ -28,7 +28,7 @@
         </section>
         {{ with $featured }}<section class="home-featured">
             {{ partial "section-head.html" (dict "title" (i18n "featured")) }}
-            <div class="home-featured__grid">{{ range $i, $page := . }}{{ partial "post-card.html" (dict "page" $page "size" (cond (eq $i 0) "l" "")) }}{{ end }}</div>
+            {{ $eager := false }}<div class="home-featured__grid">{{ range $i, $page := . }}{{ $firstImage := and (not $eager) (partial "cover-resource.html" $page) }}{{ partial "post-card.html" (dict "page" $page "size" (cond (eq $i 0) "l" "") "eager" $firstImage) }}{{ if $firstImage }}{{ $eager = true }}{{ end }}{{ end }}</div>
         </section>{{ end }}
         <div class="home-content">
             <section class="home-latest">

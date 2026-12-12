@@ -527,27 +527,72 @@
 /* ---- Post card ------------------------------------------------------------- */
 .post-card {
     height: 100%;
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-soft);
-    transition:
-        transform var(--dur) var(--ease),
-        box-shadow var(--dur) var(--ease);
-}
-.post-card:hover,
-.post-card:focus-within {
-    box-shadow: var(--shadow-soft-hover);
 }
 
 .post-card__link {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
     height: 100%;
-    padding: var(--space-5);
-    border-radius: inherit;
     color: inherit;
     text-decoration: none;
+}
+
+.post-card__cover {
+    position: relative;
+    display: grid;
+    order: -1;
+    overflow: hidden;
+    place-items: center;
+    aspect-ratio: 3 / 2;
+    margin-bottom: 6px;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+}
+.post-card__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur) var(--ease);
+}
+.post-card:hover .post-card__cover img {
+    transform: scale(1.03);
+}
+@media (prefers-reduced-motion: reduce) {
+    .post-card:hover .post-card__cover img {
+        transform: none;
+    }
+}
+.post-card__cover--generated {
+    background: color-mix(
+        in srgb,
+        var(--tag-color, var(--color-accent)) 12%,
+        var(--color-surface)
+    );
+}
+.post-card__glyph {
+    padding: 0 16px;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.post-card--l .post-card__glyph {
+    font-size: 44px;
+}
+.post-card__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-float);
+    color: var(--color-text);
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .post-card__meta {
@@ -599,11 +644,6 @@
     color: var(--color-text-secondary);
     font-size: 14px;
     line-height: 1.75;
-}
-
-.post-card__tags {
-    margin-top: auto;
-    padding-top: 6px;
 }
 
 /* ---- Author card ----------------------------------------------------------- */

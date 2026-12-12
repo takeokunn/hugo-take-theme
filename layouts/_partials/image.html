@@ -13,9 +13,7 @@
 {{- $height := 0 -}}
 {{- $srcset := slice -}}
 {{- if not $u.IsAbs -}}
-  {{- $path := strings.TrimPrefix "./" $u.Path -}}
-  {{- $resource := .page.Resources.Get $path -}}
-  {{- if not $resource }}{{ $resource = resources.Get (strings.TrimPrefix "/" $path) }}{{ end -}}
+  {{- $resource := partial "image-resource.html" (dict "page" .page "destination" .destination) -}}
   {{- with $resource -}}
     {{- $src = .RelPermalink -}}
     {{- /* Width is 0 when the content does not match the extension, such as a JPEG

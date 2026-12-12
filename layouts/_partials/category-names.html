@@ -1,0 +1,5 @@
+{{- $names := slice -}}
+{{- range site.RegularPages -}}
+  {{- range .Params.categories -}}{{- $names = $names | append (lower .) -}}{{- end -}}
+{{- end -}}
+{{- return (uniq $names) -}}
