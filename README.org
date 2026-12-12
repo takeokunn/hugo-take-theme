@@ -26,11 +26,7 @@ editURL = "https://github.com/OWNER/REPO/edit/main/content"
 [params.author]
 name = "Author"
 role = "Software engineer · Tokyo"
-bio = "A short bio shown on Home, the footer, and About."
-topics = ["Hugo", "Emacs", "Nix"]
-
-[params.home]
-greeting = ""
+bio = "A short bio shown in the footer and About."
 
 [params.social]
 github = "https://github.com/..."
@@ -60,10 +56,8 @@ event = "Event name 2024"
 | =popularPosts= | Paths shown under "Popular" in the Posts sidebar. An empty list hides the panel. |
 | =editURL= | Base URL of the "edit this page" link. The article's path relative to =content/=, such as =posts/x/index.md=, is appended. |
 | =author.name= | Name in the header brand and the footer. |
-| =author.role= | Role line on Home and About. |
+| =author.role= | Role in the Home profile row and on About. |
 | =author.bio= | Bio in the footer and the author card. |
-| =author.topics= | Topics listed in the default Home greeting. |
-| =home.greeting= | Home heading. An empty string uses the default greeting. |
 | =social.<service>= | Link for each icon. Services: =github=, =zenn=, =twitter=, =keyoxide=, =rss=. Without =rss=, the feed at =/index.xml= is linked. |
 | =socialHandles.<service>= | Handle text for a service, using the same service names as =social=. =socialHandles.twitter= also sets the =twitter:site= and =twitter:creator= meta tags. |
 | =tagColors.<tag>= | Color of a tag: =pink=, =cyan=, =purple=, =green=, =orange=, or =yellow=. Tags without an entry get a color from a hash of their name. |

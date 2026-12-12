@@ -5,7 +5,7 @@
        unit   optional suffix for each value in the accessible label, e.g. " 件"
      The chart is role="img" with an aria-label that reads every value:
        "直近 12 か月の投稿数: 1月 1 件、2月 0 件…"
-     Usage: {{ partial "bar-chart.html" (dict "items" $items "label" (i18n "last12Months") "unit" " 件") }} */ -}}
+     Usage: {{ partial "bar-chart.html" (dict "items" $items "label" (i18n "postsPerMonth") "unit" " 件") }} */ -}}
 {{- $max := 0 -}}
 {{- range .items }}{{ if gt (int .value) $max }}{{ $max = int .value }}{{ end }}{{ end -}}
 {{- $spoken := slice -}}

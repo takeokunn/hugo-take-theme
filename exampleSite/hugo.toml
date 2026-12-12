@@ -31,10 +31,6 @@ editURL = "https://github.com/OWNER/REPO/edit/main/content"
 name = "Author"
 role = "Software engineer · Tokyo"
 bio = "東京のソフトウェアエンジニア。毎日使う道具の設定、小さな発見、登壇の資料をまとめています。"
-topics = ["Hugo", "Emacs", "Nix"]
-
-[params.home]
-greeting = ""
 
 [params.social]
 github = "https://github.com/..."
