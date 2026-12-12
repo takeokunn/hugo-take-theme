@@ -14,11 +14,11 @@
     {{- end }}
     {{- end }}
 
-    {{- /* Headings use the Latin and kana files of M PLUS Rounded 1c on every page.
-         Preloading them lets the first paint use the web font, so swapping it in
-         later does not rewrap the headings and shift the layout. */}}
+    {{- /* Preload heading fonts on text-led pages to reduce layout shifts. */}}
+    {{- if not .IsHome }}
     {{- range slice "latin-700" "latin-800" "119-700" "119-800" }}
     <link rel="preload" href="{{ partial "font-url.html" (printf "m-plus-rounded-1c/m-plus-rounded-1c-%s-normal.woff2" .) }}" as="font" type="font/woff2" crossorigin>
+    {{- end }}
     {{- end }}
     {{- /* fonts.css is a template (see its header) and a file of its own, so a change to
          main.css does not make browsers download the @font-face rules again. */}}
