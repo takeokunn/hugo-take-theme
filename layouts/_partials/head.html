@@ -14,7 +14,7 @@
     {{- end }}
     {{- end }}
 
-    {{- /* Preload heading fonts on text-led pages to reduce layout shifts. */}}
+    {{- /* Preload heading fonts on text-led pages; home prioritizes cover images for LCP. */}}
     {{- if not .IsHome }}
     {{- range slice "latin-700" "latin-800" "119-700" "119-800" }}
     <link rel="preload" href="{{ partial "font-url.html" (printf "m-plus-rounded-1c/m-plus-rounded-1c-%s-normal.woff2" .) }}" as="font" type="font/woff2" crossorigin>

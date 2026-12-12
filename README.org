@@ -66,7 +66,7 @@ event = "Event name 2024"
 | =seo.termIndexThreshold= | Term pages (such as =/tags/nix/=) with fewer posts than this get =noindex= and stay out of =sitemap.xml=. Default: =3=. |
 | =llms.details= | Markdown placed after the summary in =llms.txt=, for example how the sections are organized. |
 
-Home lists the 20 most used tags with a link to the Tags page, which lists every tag.
+Home and the Posts page show up to ten popular non-category tags in a navigation strip, with a link to the Tags page.
 
 Set =enableRobotsTXT = true= to render the theme's =robots.txt=, which allows every crawler and points at =sitemap.xml=. Pages that should stay out of search results get a =noindex= meta instead of a =Disallow= line, so crawlers can still read that meta. To publish =llms.txt= and =llms-full.txt=, add the =llms= and =llmsfull= output formats to the home page as =exampleSite/hugo.toml= does.
 
@@ -95,7 +95,7 @@ Colors are CSS custom properties defined in =assets/css/tokens.css=. Use the rol
 
 ** Fonts
 
-Headings use M PLUS Rounded 1c and code uses Fira Code. The theme ships both as WOFF2 files under =assets/fonts/= and declares them in =assets/css/fonts.css=, so pages make no request to a font service. Each page preloads the Latin and kana files of the two heading weights. Each M PLUS Rounded 1c weight is split into about 120 files by character range, and a browser downloads only the files that cover the characters on the page. Body text uses fonts installed on the reader's device. Both fonts are under the SIL Open Font License; the license files sit next to the fonts.
+Headings use M PLUS Rounded 1c and code uses Fira Code. The theme ships both as WOFF2 files under =assets/fonts/= and declares them in =assets/css/fonts.css=, so pages make no request to a font service. Pages other than Home preload the Latin and kana files of the two heading weights. Each M PLUS Rounded 1c weight is split into about 120 files by character range, and a browser downloads only the files that cover the characters on the page. Body text uses fonts installed on the reader's device. Both fonts are under the SIL Open Font License; the license files sit next to the fonts.
 
 ** About page
 
