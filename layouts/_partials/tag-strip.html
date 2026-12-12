@@ -1,0 +1,16 @@
+{{- $tags := slice -}}
+{{- $categories := partialCached "category-names.html" . -}}
+{{- with site.Taxonomies.tags -}}
+  {{- range .ByCount -}}
+    {{- if not (in $categories (lower (partial "tag-name.html" .Page))) }}{{ $tags = $tags | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- with site.Taxonomies.tags -}}
+<nav class="tag-strip" aria-label="{{ i18n "filterByTag" }}">
+    <a href="{{ "posts/" | relURL }}"{{ if $.isPosts }} aria-current="page"{{ end }}><span class="tag-strip__mark" aria-hidden="true">#</span>{{ i18n "all" }}</a>
+    {{- range first 10 $tags }}{{ $name := partial "tag-name.html" .Page }}
+    <a class="{{ replace (partial "tag-color.html" $name) "--tag-" "tagc-" }}" href="{{ .Page.RelPermalink }}"><span class="tag-strip__mark" aria-hidden="true">#</span><span>{{ $name }} <span class="tag-strip__count">{{ .Count }}</span></span></a>
+    {{- end }}
+    <a href="{{ "tags/" | relURL }}">{{ i18n "allTags" }} →</a>
+</nav>
+{{- end -}}

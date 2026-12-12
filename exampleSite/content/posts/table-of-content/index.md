@@ -1,5 +1,6 @@
 ---
 categories: [blog]
+tags: [navigation, hugo, accessibility]
 author: Hugo Authors
 title: Tabela de Conteúdo
 date: 2023-05-02

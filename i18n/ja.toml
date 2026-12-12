@@ -58,6 +58,9 @@ other = "最新の記事"
 [allPosts]
 other = "記事一覧"
 
+[allTags]
+other = "タグ一覧"
+
 [totalCount]
 other = "全 {{ .Count }} 件"
 

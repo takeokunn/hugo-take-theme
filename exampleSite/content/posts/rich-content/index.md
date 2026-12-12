@@ -1,5 +1,6 @@
 ---
 categories: [blog]
+tags: [media, hugo, shortcode]
 author: Autor
 title: Conteúdo Rico
 date: 2023-02-09

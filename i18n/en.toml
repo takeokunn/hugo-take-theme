@@ -58,6 +58,9 @@ other = "Latest posts"
 [allPosts]
 other = "All posts"
 
+[allTags]
+other = "All tags"
+
 [totalCount]
 other = "{{ .Count }} posts"
 
