@@ -1,0 +1,13 @@
+{{- $p := . -}}
+{{- $paths := slice -}}
+{{- with $p.Params.images }}{{ $paths = $paths | append (index . 0) }}{{ else }}{{ with $p.Params.image }}{{ $paths = $paths | append . }}{{ end }}{{ end -}}
+{{- with findRE `(?s)\{\{[<%]\s*figure\s+[^}]*?src=["'][^"']+["'][^}]*[>%]\}\}|!\[[^]]*\]\([^ )]+` $p.RawContent 1 -}}
+  {{- $match := index . 0 -}}
+  {{- with findRESubmatch `src=["']([^"']+)["']` $match 1 }}{{ $paths = $paths | append (index (index . 0) 1) }}
+  {{- else }}{{ with findRESubmatch `\]\(([^ )]+)` $match 1 }}{{ $paths = $paths | append (index (index . 0) 1) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $resource := false -}}
+{{- range $paths -}}
+  {{- if not $resource }}{{ $resource = partial "image-resource.html" (dict "page" $p "destination" .) }}{{ end -}}
+{{- end -}}
+{{- return $resource -}}

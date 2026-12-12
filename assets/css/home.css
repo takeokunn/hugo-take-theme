@@ -1,123 +1,87 @@
-.home-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
-    align-items: center;
-    gap: 48px;
-    padding: 56px 0 8px;
-}
-@media (max-width: 768px) {
-    .home-hero {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding-top: 32px;
-    }
-}
-
-.home-hero__latest {
-    margin: 0 0 18px;
-    color: var(--color-text-secondary);
-    font-size: 13px;
-}
-
-.home-hero__title {
-    font-family: var(--font-display);
-    font-size: var(--type-hero-size);
-    font-weight: var(--type-hero-weight);
-    line-height: var(--type-hero-leading);
-    font-feature-settings: "palt";
-    letter-spacing: var(--tracking-display);
-    margin: 0;
-}
-.home-hero__title span {
-    color: var(--color-accent);
-}
-
-.home-hero__bio {
-    font-family: var(--font-sans);
-    font-size: var(--type-lead-size);
-    font-weight: var(--type-lead-weight);
-    line-height: var(--type-lead-leading);
-    max-width: 560px;
-    margin: 16px 0 0;
-    color: var(--color-text-secondary);
-}
-
-/* The gap above the buttons lives here so it holds when author.bio is empty */
-.home-hero__actions {
+.host-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.home-profile {
-    padding: 22px;
-}
-
-.home-profile__author {
-    display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-border);
 }
-
-.home-profile__author strong {
-    font-family: var(--font-display);
-    font-weight: 800;
-}
-
-.home-profile__avatar {
-    width: 56px;
-    height: 56px;
-    border: 2px solid var(--color-purple);
+.host-row__avatar {
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     object-fit: cover;
 }
-
-.home-profile__role {
+.host-row strong {
+    font-family: var(--font-display);
+}
+.host-row__role {
     color: var(--color-text-secondary);
-    font-size: 12.5px;
+    font-size: 13px;
 }
-
-.home-featured {
-    margin-top: 56px;
+.host-row .social-links {
+    margin-left: auto;
 }
-
-.home-featured__grid {
+.home-section {
+    margin-top: 48px;
+}
+.card-grid {
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 24px;
 }
-
-.home-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 40px;
-    margin-top: 56px;
+.card-grid--featured {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-
-.home-sidebar {
-    display: grid;
-    align-content: start;
-    gap: 20px;
+@media (max-width: 1100px) {
+    .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
-
-.home-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
 @media (max-width: 768px) {
-    .home-featured {
-        margin-top: 40px;
+    .card-grid--featured .post-card__glyph {
+        font-size: 32px;
     }
-    .home-featured__grid,
-    .home-content {
+    .card-grid--featured {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 0 16px 8px;
+        margin: 0 -16px;
+        scroll-padding-inline: 16px;
+        scroll-snap-type: x mandatory;
+    }
+    .card-grid--featured > * {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+    }
+    .card-grid--latest {
         grid-template-columns: 1fr;
+        gap: 0;
     }
-    .home-content {
-        gap: 32px;
-        margin-top: 40px;
+    .card-grid--latest .post-card__link {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        column-gap: 14px;
+        row-gap: 4px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+    .card-grid--latest .post-card__cover {
+        grid-row: 1 / span 3;
+        aspect-ratio: 1;
+        margin: 0;
+    }
+    .card-grid--latest .post-card__glyph {
+        padding: 0 6px;
+        font-size: 12px;
+    }
+    .card-grid--latest .post-card__badge {
+        display: none;
+    }
+    .card-grid--latest .post-card__summary {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

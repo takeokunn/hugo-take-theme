@@ -43,12 +43,6 @@ other = "前の記事"
 [nextPost]
 other = "次の記事"
 
-[readMore]
-other = "記事を読む"
-
-[latestUpdate]
-other = "最新: {{ .Date }} に更新"
-
 [featured]
 other = "おすすめ"
 
@@ -57,6 +51,9 @@ other = "最新の記事"
 
 [allPosts]
 other = "記事一覧"
+
+[allTags]
+other = "タグ一覧"
 
 [totalCount]
 other = "全 {{ .Count }} 件"
@@ -69,9 +66,6 @@ other = "タグ"
 
 [postsPerMonth]
 other = "投稿数"
-
-[last12Months]
-other = "直近 12 か月"
 
 [minRead]
 other = "{{ .Count }} 分で読める"
@@ -204,15 +198,6 @@ other = "記事"
 
 [writingSince]
 other = "書いている期間"
-
-[greetingBeforeName]
-other = "こんにちは、"
-
-[greetingAfterName]
-other = "です。"
-
-[greetingTopics]
-other = "{{ .Topics }} のことを書いています。"
 
 [copyFailed]
 other = "コピーできませんでした"

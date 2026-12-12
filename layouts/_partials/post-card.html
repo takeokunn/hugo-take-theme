@@ -1,30 +1,41 @@
-{{- /* Post card: surface card with offset shadow; on hover the shadow takes the
-     color of the first tag (.tagc-N sets --tag-color).
-     Args (dict):
-       page  the post
-       size  "l" for the large featured card (22px title), default normal (17.5px)
-     Usage: {{ partial "post-card.html" (dict "page" . "size" "l") }} */ -}}
 {{- $p := .page -}}
-{{- $tags := $p.GetTerms "tags" -}}
+{{- $categories := partialCached "category-names.html" . -}}
+{{- $tag := "" -}}
+{{- range $p.GetTerms "tags" -}}
+  {{- $name := partial "tag-name.html" . -}}
+  {{- if and (not $tag) (not (in $categories (lower $name))) }}{{ $tag = $name }}{{ end -}}
+{{- end -}}
+{{- $category := "" -}}
+{{- with $p.Params.categories }}{{ if reflect.IsSlice . }}{{ $category = index . 0 }}{{ else }}{{ $category = . }}{{ end }}{{ end -}}
+{{- $image := partial "cover-resource.html" $p -}}
 {{- $class := slice "post-card" -}}
 {{- if eq .size "l" }}{{ $class = $class | append "post-card--l" }}{{ end -}}
-{{- with $tags }}{{ $class = $class | append (replace (partial "tag-color.html" (partial "tag-name.html" (index . 0))) "--tag-" "tagc-") }}{{ end -}}
+{{- with $tag }}{{ $class = $class | append (replace (partial "tag-color.html" .) "--tag-" "tagc-") }}{{ end -}}
 <article class="{{ delimit $class " " }}">
     <a class="post-card__link" href="{{ $p.RelPermalink }}">
-        <span class="post-card__meta">
-            <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format (site.Params.DateForm | default "2006.01.02") }}</time>
-            <span>· {{ i18n "minReadShort" $p.ReadingTime }}</span>
-        </span>
         <h3 class="post-card__title">{{ $p.LinkTitle }}</h3>
-        {{- with partial "summary.html" $p }}
-        <p class="post-card__summary">{{ . }}</p>
-        {{- end }}
-        {{- with $tags }}
-        <span class="post-card__tags chip-list">
-            {{- range . }}
-            {{ partial "tag-chip.html" (dict "tag" . "link" false) }}
-            {{- end }}
+        <span class="post-card__cover{{ if not $image }} post-card__cover--generated{{ end }}">
+            {{- with $image -}}
+              {{- $src := .RelPermalink -}}{{- $srcset := slice -}}
+              {{- $width := 0 -}}{{- $height := 0 -}}
+              {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 0) -}}
+                {{- $original := . -}}
+                {{- $width = .Width -}}{{- $height = .Height -}}
+                {{- $max := int (math.Min .Width 800) -}}
+                {{- range slice 480 800 -}}{{- if lt . $max -}}
+                  {{- $srcset = $srcset | append (printf "%s %dw" ($original.Resize (printf "%dx webp" .)).RelPermalink .) -}}
+                {{- end }}{{ end -}}
+                {{- $resized := .Resize (printf "%dx webp" $max) -}}
+                {{- $src = $resized.RelPermalink -}}
+                {{- $srcset = $srcset | append (printf "%s %dw" $src $max) -}}
+              {{- end -}}
+              <img src="{{ $src }}"{{ with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ if $.featured }}(max-width: 768px) 78vw, 33vw{{ else if $.latest }}(max-width: 768px) 96px, (max-width: 1100px) 33vw, 25vw{{ else }}(max-width: 768px) 100vw, 33vw{{ end }}"{{ end }}{{ if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }} alt=""{{ if not $.eager }} loading="lazy"{{ end }} decoding="async">
+            {{- else -}}
+              <span class="post-card__glyph{{ if and (not $tag) $category }} post-card__glyph--title{{ end }}" aria-hidden="true">{{ with $tag }}#{{ . }}{{ else }}{{ with $category }}{{ $p.LinkTitle }}{{ end }}{{ end }}</span>
+            {{- end -}}
+            {{- if and $category (or $image $tag) }}<span class="post-card__badge">{{ $category }}</span>{{ end -}}
         </span>
-        {{- end }}
+        {{- with partial "summary.html" $p }}<p class="post-card__summary">{{ . }}</p>{{ end }}
+        <span class="post-card__meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format (site.Params.DateForm | default "2006.01.02") }}</time><span>· {{ i18n "minReadShort" $p.ReadingTime }}</span></span>
     </a>
 </article>

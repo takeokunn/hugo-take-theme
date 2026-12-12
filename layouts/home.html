@@ -3,60 +3,29 @@
 {{ $talks := partial "talks-data.html" . }}
 {{ $featured := slice }}
 {{ with site.Params.featuredArticles }}{{ range first 3 . }}{{ with site.GetPage . }}{{ $featured = $featured | append . }}{{ end }}{{ end }}{{ end }}
-{{ $empty := and (not $featured) (not $talks) }}
 {{ $author := site.Params.author | default dict }}
 {{ $name := $author.name | default site.Title }}
-{{ $dateFormat := site.Params.DateForm | default "2006.01.02" }}
 <div class="container home">
+    {{ partial "tag-strip.html" (dict "isPosts" false) }}
     <main id="main-content" tabindex="-1">
-        <section class="home-hero">
-            <div class="home-hero__intro">
-                {{ with first 1 $posts }}{{ range . }}<p class="home-hero__latest">{{ i18n "latestUpdate" (dict "Date" (.Date.Format $dateFormat)) }}</p>{{ end }}{{ end }}
-                <h1 class="home-hero__title">{{ with site.Params.home.greeting }}{{ . }}{{ else }}{{ i18n "greetingBeforeName" }}<span>{{ $name }}</span>{{ i18n "greetingAfterName" }}{{ with $author.topics }}<br>{{ i18n "greetingTopics" (dict "Topics" (delimit . "・")) }}{{ end }}{{ end }}</h1>
-                {{ with $author.bio }}<p class="home-hero__bio">{{ . }}</p>{{ end }}
-                <div class="home-hero__actions">
-                    <a class="button button--primary" href="{{ "posts/" | relURL }}">{{ i18n "readMore" }}</a>
-                </div>
-            </div>
-            <div class="panel home-profile">
-                <div class="home-profile__author">
-                    {{ partial "avatar.html" (dict "size" "112x112" "class" "home-profile__avatar" "context" . "priority" true "alt" "") }}
-                    <div><strong>{{ $name }}</strong>{{ with $author.role }}<div class="home-profile__role">{{ . }}</div>{{ end }}</div>
-                </div>
-                {{ partial "social-links.html" (dict "class" "home-profile__social" "variant" "icon-button--bg") }}
-            </div>
-        </section>
-        {{ with $featured }}<section class="home-featured">
-            {{ partial "section-head.html" (dict "title" (i18n "featured")) }}
-            <div class="home-featured__grid">{{ range $i, $page := . }}{{ partial "post-card.html" (dict "page" $page "size" (cond (eq $i 0) "l" "")) }}{{ end }}</div>
-        </section>{{ end }}
-        <div class="home-content">
-            <section class="home-latest">
-                {{ partial "section-head.html" (dict "title" (i18n "latestPosts") "note" (i18n "totalCount" (dict "Count" (len $posts))) "link" ("posts/" | relURL) "label" (i18n "allPosts")) }}
-                <ul class="post-rows">{{ range first (cond $empty 10 5) $posts }}{{ partial "post-row.html" (dict "page" .) }}{{ end }}</ul>
-            </section>
-            <aside class="home-sidebar">
-                {{ with $talks }}<section class="panel">{{ partial "section-head.html" (dict "title" (i18n "talks")) }}{{ partial "talks.html" (dict "items" .) }}</section>{{ end }}
-                <section class="panel">
-                    {{ partial "section-head.html" (dict "title" (i18n "tags") "link" ("tags/" | relURL) "label" (i18n "all")) }}
-                    {{- /* Only the most used tags; the Tags page lists every tag. */}}
-                    {{- $homeTagLimit := 20 }}
-                    <div class="home-tags chip-list">{{ range partial "top-tags.html" $homeTagLimit }}{{ partial "tag-chip.html" (dict "tag" .Page "count" .Count "size" "l") }}{{ end }}</div>
-                </section>
-                {{ $groups := $posts.GroupByDate "2006-01" }}{{ $bars := slice }}{{ $yearTotal := 0 }}
-                {{ $month := time.AsTime (printf "%s-01" (now.Format "2006-01")) }}
-                {{ range seq 11 -1 0 }}
-                    {{ $date := $month.AddDate 0 (mul . -1) 0 }}{{ $key := $date.Format "2006-01" }}{{ $count := 0 }}
-                    {{ range $groups }}{{ if eq .Key $key }}{{ $count = len .Pages }}{{ end }}{{ end }}
-                    {{ $bars = $bars | append (dict "label" ($date.Format "1") "value" $count) }}{{ $yearTotal = add $yearTotal $count }}
-                {{ end }}
-                {{- /* A chart of twelve empty months says nothing, so it is left out. */}}
-                {{ if $yearTotal }}<section class="panel">
-                    {{ partial "section-head.html" (dict "title" (i18n "postsPerMonth") "note" (i18n "last12Months")) }}
-                    {{ partial "bar-chart.html" (dict "items" $bars "label" (i18n "last12Months")) }}
-                </section>{{ end }}
-            </aside>
+        <div class="host-row">
+            {{ partial "avatar.html" (dict "size" "96x96" "class" "host-row__avatar" "context" . "priority" true "alt" "") }}
+            <div><strong>{{ $name }}</strong>{{ with $author.role }}<div class="host-row__role">{{ . }}</div>{{ end }}</div>
+            {{ partial "social-links.html" (dict "variant" "icon-button--bg") }}
         </div>
+        <h1 class="visually-hidden">{{ site.Title }}</h1>
+        {{ with $featured }}<section class="home-section">
+            {{ partial "section-head.html" (dict "title" (i18n "featured")) }}
+            {{ $eager := false }}<div class="card-grid card-grid--featured">{{ range . }}{{ $firstImage := and (not $eager) (partial "cover-resource.html" .) }}{{ partial "post-card.html" (dict "page" . "size" "l" "eager" $firstImage "featured" true) }}{{ if $firstImage }}{{ $eager = true }}{{ end }}{{ end }}</div>
+        </section>{{ end }}
+        {{ with $posts }}<section class="home-section">
+            {{ partial "section-head.html" (dict "title" (i18n "latestPosts") "note" (i18n "totalCount" (dict "Count" (len .))) "link" ("posts/" | relURL) "label" (i18n "allPosts")) }}
+            <div class="card-grid card-grid--latest">{{ range first 12 . }}{{ partial "post-card.html" (dict "page" . "latest" true) }}{{ end }}</div>
+        </section>{{ end }}
+        {{ with $talks }}<section class="home-section">
+            {{ partial "section-head.html" (dict "title" (i18n "talks")) }}
+            {{ partial "talks.html" (dict "items" .) }}
+        </section>{{ end }}
     </main>
 </div>
 {{ end }}

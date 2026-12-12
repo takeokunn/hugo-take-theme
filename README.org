@@ -26,11 +26,7 @@ editURL = "https://github.com/OWNER/REPO/edit/main/content"
 [params.author]
 name = "Author"
 role = "Software engineer · Tokyo"
-bio = "A short bio shown on Home, the footer, and About."
-topics = ["Hugo", "Emacs", "Nix"]
-
-[params.home]
-greeting = ""
+bio = "A short bio shown in the footer and About."
 
 [params.social]
 github = "https://github.com/..."
@@ -60,10 +56,8 @@ event = "Event name 2024"
 | =popularPosts= | Paths shown under "Popular" in the Posts sidebar. An empty list hides the panel. |
 | =editURL= | Base URL of the "edit this page" link. The article's path relative to =content/=, such as =posts/x/index.md=, is appended. |
 | =author.name= | Name in the header brand and the footer. |
-| =author.role= | Role line on Home and About. |
+| =author.role= | Role in the Home profile row and on About. |
 | =author.bio= | Bio in the footer and the author card. |
-| =author.topics= | Topics listed in the default Home greeting. |
-| =home.greeting= | Home heading. An empty string uses the default greeting. |
 | =social.<service>= | Link for each icon. Services: =github=, =zenn=, =twitter=, =keyoxide=, =rss=. Without =rss=, the feed at =/index.xml= is linked. |
 | =socialHandles.<service>= | Handle text for a service, using the same service names as =social=. =socialHandles.twitter= also sets the =twitter:site= and =twitter:creator= meta tags. |
 | =tagColors.<tag>= | Color of a tag: =pink=, =cyan=, =purple=, =green=, =orange=, or =yellow=. Tags without an entry get a color from a hash of their name. |
@@ -72,7 +66,7 @@ event = "Event name 2024"
 | =seo.termIndexThreshold= | Term pages (such as =/tags/nix/=) with fewer posts than this get =noindex= and stay out of =sitemap.xml=. Default: =3=. |
 | =llms.details= | Markdown placed after the summary in =llms.txt=, for example how the sections are organized. |
 
-Home lists the 20 most used tags with a link to the Tags page, which lists every tag.
+Home and the Posts page show up to ten popular non-category tags in a navigation strip, with a link to the Tags page.
 
 Set =enableRobotsTXT = true= to render the theme's =robots.txt=, which allows every crawler and points at =sitemap.xml=. Pages that should stay out of search results get a =noindex= meta instead of a =Disallow= line, so crawlers can still read that meta. To publish =llms.txt= and =llms-full.txt=, add the =llms= and =llmsfull= output formats to the home page as =exampleSite/hugo.toml= does.
 
@@ -101,7 +95,7 @@ Colors are CSS custom properties defined in =assets/css/tokens.css=. Use the rol
 
 ** Fonts
 
-Headings use M PLUS Rounded 1c and code uses Fira Code. The theme ships both as WOFF2 files under =assets/fonts/= and declares them in =assets/css/fonts.css=, so pages make no request to a font service. Each page preloads the Latin and kana files of the two heading weights. Each M PLUS Rounded 1c weight is split into about 120 files by character range, and a browser downloads only the files that cover the characters on the page. Body text uses fonts installed on the reader's device. Both fonts are under the SIL Open Font License; the license files sit next to the fonts.
+Headings use M PLUS Rounded 1c and code uses Fira Code. The theme ships both as WOFF2 files under =assets/fonts/= and declares them in =assets/css/fonts.css=, so pages make no request to a font service. Pages other than Home preload the Latin and kana files of the two heading weights. Each M PLUS Rounded 1c weight is split into about 120 files by character range, and a browser downloads only the files that cover the characters on the page. Body text uses fonts installed on the reader's device. Both fonts are under the SIL Open Font License; the license files sit next to the fonts.
 
 ** About page
 

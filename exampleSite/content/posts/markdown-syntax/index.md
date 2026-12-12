@@ -1,5 +1,6 @@
 ---
 categories: [blog]
+tags: [markdown, writing, hugo]
 title: Guia de Sintaxe de Markdown
 date: 2023-02-11
 author: Nome do autor

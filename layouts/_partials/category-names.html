@@ -1,0 +1,9 @@
+{{- $names := slice -}}
+{{- range site.RegularPages -}}
+  {{- with .Params.categories -}}
+    {{- $categories := . -}}
+    {{- if not (reflect.IsSlice $categories) }}{{ $categories = slice $categories }}{{ end -}}
+    {{- range $categories }}{{ $names = $names | append (lower .) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (uniq $names) -}}

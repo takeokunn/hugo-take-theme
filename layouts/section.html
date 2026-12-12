@@ -15,12 +15,7 @@
         </p>
     </header>
     {{- if $isMain }}
-    <nav class="list-page__filters chip-list" aria-label="{{ i18n "filterByTag" }}">
-        <a class="chip chip--l is-active" href="{{ .RelPermalink }}" aria-current="page">{{ i18n "all" }}<span class="chip__count">{{ len $pages }}</span></a>
-        {{- range partial "top-tags.html" 6 }}
-            {{- partial "tag-chip.html" (dict "tag" .Page "count" .Count "size" "l") }}
-        {{- end }}
-    </nav>
+    {{ partial "tag-strip.html" (dict "isPosts" true) }}
     {{- end }}
     <div class="list-page__layout{{ if not $isMain }} list-page__layout--full{{ end }}">
         <div>

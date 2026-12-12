@@ -1,5 +1,6 @@
 ---
 categories: [blog]
+tags: [text, writing]
 author: Autor
 title: Texto de Substituição
 date: 2023-02-07

@@ -28,18 +28,6 @@
     font-size: 15px;
 }
 
-.list-page__filters {
-    margin-bottom: 32px;
-}
-@media (max-width: 768px) {
-    .list-page__filters {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding: 6px 0;
-        margin-bottom: 20px;
-    }
-}
-
 .list-page__year {
     margin-bottom: 44px;
 }

@@ -116,6 +116,8 @@
    The only sticky element of the sidebar; later panels slide under it. */
 .toc--panel {
     position: sticky;
+    border: 0;
+    box-shadow: var(--shadow-float);
     top: var(--space-6);
     z-index: 1;
     display: flex;
