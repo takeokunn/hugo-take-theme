@@ -11,7 +11,8 @@
       ],
       "numberOfRuns": 3,
       "settings": {
-        "formFactor": "mobile"
+        "formFactor": "mobile",
+        "throttlingMethod": "devtools"
       }
     },
     "assert": {
