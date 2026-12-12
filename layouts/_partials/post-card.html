@@ -6,7 +6,7 @@
   {{- if and (not $tag) (not (in $categories (lower $name))) }}{{ $tag = $name }}{{ end -}}
 {{- end -}}
 {{- $category := "" -}}
-{{- with $p.Params.categories }}{{ $category = index . 0 }}{{ end -}}
+{{- with $p.Params.categories }}{{ if reflect.IsSlice . }}{{ $category = index . 0 }}{{ else }}{{ $category = . }}{{ end }}{{ end -}}
 {{- $image := partial "cover-resource.html" $p -}}
 {{- $class := slice "post-card" -}}
 {{- if eq .size "l" }}{{ $class = $class | append "post-card--l" }}{{ end -}}
@@ -17,13 +17,14 @@
         <span class="post-card__cover{{ if not $image }} post-card__cover--generated{{ end }}">
             {{- with $image -}}
               {{- $src := .RelPermalink -}}{{- $srcset := slice -}}
-              {{- $width := .Width -}}{{- $height := .Height -}}
+              {{- $width := 0 -}}{{- $height := 0 -}}
               {{- if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 0) -}}
                 {{- $original := . -}}
-                {{- range slice 480 800 -}}{{- if lt . $original.Width -}}
+                {{- $width = .Width -}}{{- $height = .Height -}}
+                {{- $max := int (math.Min .Width 800) -}}
+                {{- range slice 480 800 -}}{{- if lt . $max -}}
                   {{- $srcset = $srcset | append (printf "%s %dw" ($original.Resize (printf "%dx webp" .)).RelPermalink .) -}}
                 {{- end }}{{ end -}}
-                {{- $max := int (math.Min .Width 800) -}}
                 {{- $resized := .Resize (printf "%dx webp" $max) -}}
                 {{- $src = $resized.RelPermalink -}}
                 {{- $srcset = $srcset | append (printf "%s %dw" $src $max) -}}
