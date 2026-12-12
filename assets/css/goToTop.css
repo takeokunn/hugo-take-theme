@@ -21,7 +21,7 @@
     border: 0;
     border-radius: 50%;
     background: var(--color-accent);
-    box-shadow: var(--shadow-offset-sm);
+    box-shadow: var(--shadow-float);
     color: var(--color-on-accent);
     cursor: pointer;
     transition: transform var(--dur) var(--ease);
@@ -34,9 +34,6 @@
     #totop {
         display: inline-flex;
     }
-}
-#totop:hover {
-    transform: translate(-1px, -1px);
 }
 /* After the display rules so the attribute wins at every width */
 #totop[hidden] {

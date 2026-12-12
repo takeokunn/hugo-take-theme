@@ -26,6 +26,10 @@
     --color-mark-text: #282a36;
     --color-on-accent: #282a36;
     --color-nav-current-bg: #48364c; /* pink mixed into the background; 4.6:1 against the text */
+    --shadow-soft: 0 0 0 1px var(--color-border), 0 8px 24px rgb(0 0 0 / 35%);
+    --shadow-soft-hover:
+        0 0 0 1px var(--color-text-tertiary), 0 12px 28px rgb(0 0 0 / 45%);
+    --shadow-float: 0 0 0 1px var(--color-border), 0 6px 20px rgb(0 0 0 / 40%);
     color-scheme: dark;
 }
 
@@ -52,6 +56,9 @@
     --color-mark-text: #1f1f1f;
     --color-on-accent: #fffbeb;
     --color-nav-current-bg: #eed1cf; /* pink mixed into the background; 5.3:1 against the text */
+    --shadow-soft: 0 6px 16px rgb(31 31 31 / 12%);
+    --shadow-soft-hover: 0 6px 20px rgb(31 31 31 / 20%);
+    --shadow-float: 0 6px 20px rgb(31 31 31 / 15%);
     color-scheme: light;
 }
 
@@ -79,6 +86,9 @@
         --color-mark-text: #1f1f1f;
         --color-on-accent: #fffbeb;
         --color-nav-current-bg: #eed1cf; /* pink mixed into the background; 5.3:1 against the text */
+        --shadow-soft: 0 6px 16px rgb(31 31 31 / 12%);
+        --shadow-soft-hover: 0 6px 20px rgb(31 31 31 / 20%);
+        --shadow-float: 0 6px 20px rgb(31 31 31 / 15%);
         color-scheme: light;
     }
 }
@@ -127,15 +137,12 @@
     --sidebar: 300px; /* post / posts / term sidebars */
     --gutter: 32px; /* page side padding (≤768px: 16px) */
     --header-h: 76px; /* ≤768px: 60px, fixed */
-    --radius-card: 16px;
-    --radius-note: 14px;
+    --radius-card: 12px;
+    --radius-note: 12px;
     --radius-icon: 12px;
     --radius-code: 8px;
     --radius-inline: 4px;
     --radius-pill: 999px;
-    --shadow-offset: 5px 5px 0 var(--color-border); /* cards */
-    --shadow-offset-sm: 3px 3px 0 var(--color-border); /* buttons */
-    --shadow-offset-hover: 7px 7px 0 var(--tag-color, var(--color-accent));
     --focus-ring: 2px solid var(--color-link);
     --focus-offset: 2px;
     --dur: 150ms;
