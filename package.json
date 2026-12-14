@@ -14,7 +14,7 @@
     "test:lighthouse": "lhci autorun"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.65.2",
     "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
     "html-validate": "^11.27.0",
