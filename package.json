@@ -20,7 +20,7 @@
     "html-validate": "^11.30.0",
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.3",
-    "secretlint": "^15.3.0",
+    "secretlint": "^15.4.0",
     "stylelint": "^18.3.0",
     "stylelint-prettier": "^5.1.0"
   },
